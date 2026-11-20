@@ -171,7 +171,7 @@ const Physics = () => {
 
   return <Post {...book}>
 
-    <Arc head="2026-10-01. G">
+    <Arc head="2026-12-31. G">
       I should probably preface this by saying that I am not a physicist by training. So my writing will likely not inheret the same culture as you would see in say a typical physics paper. My hope is that these ideas are useful enough to forgive those transgressions.
       <BR/>
       So here goes.
