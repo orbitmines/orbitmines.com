@@ -361,6 +361,11 @@ const Physics = () => {
           
           <BR/>
 
+          <Eq theory="G" theorem="vacuum.rays"/>
+          <Eq theory="G" theorem="vacuum.space"/>
+
+          <BR/>
+
           <Eq theory="G" theorem="vacuum.at"/>
           <Eq theory="G" theorem="vacuum.following"/>
           <Eq theory="G" theorem="vacuum.lean"/>
