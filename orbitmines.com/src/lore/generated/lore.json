@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-07-08T13:51:07.193Z",
+  "generatedAt": "2026-12-02T11:38:27.655Z",
   "books": {
     "B": {
       "id": "B",
-      "title": "[B]",
+      "title": "Kyra Empson",
       "kind": "character",
       "subtitle": "0.B0.4F.1",
       "subtitleHtml": "0.B0.4F.1",
@@ -38,27 +38,37 @@
       ],
       "pageCount": 4,
       "file": "content/lore/books/B.md",
-      "pdfName": "Ether’s Universe - [B]"
+      "pdfName": "Ether’s Universe - Kyra Empson"
     },
     "I": {
       "id": "I",
-      "title": "[I]",
+      "title": "Jay Armac",
       "kind": "character",
       "subtitle": "1.E2031.16G.1",
       "subtitleHtml": "1.E2031.16G.1",
       "cover": "/lore-assets/covers/I.svg",
       "order": 1,
-      "characters": [],
-      "chapterIds": [],
-      "descriptionHtml": "<p>The week as [I] lived it: school, his sister&#39;s strange new mood, and a stranger\nonline who knows too much. He sees only his own slice — and fills the rest in\nwith confidence.</p>",
-      "flow": [],
-      "pageCount": 0,
+      "characters": [
+        "I"
+      ],
+      "chapterIds": [
+        "incident"
+      ],
+      "descriptionHtml": "<p>Future R.</p>",
+      "flow": [
+        {
+          "chapterId": "incident",
+          "pageIndex": 0,
+          "globalIndex": 0
+        }
+      ],
+      "pageCount": 1,
       "file": "content/lore/books/I.md",
-      "pdfName": "Ether’s Universe - [I]"
+      "pdfName": "Ether’s Universe - Jay Armac"
     },
     "II": {
       "id": "II",
-      "title": "[II]",
+      "title": "Hana Armac",
       "kind": "character",
       "subtitle": "1.E2024.23B.1",
       "subtitleHtml": "1.E2024.23B.1",
@@ -68,7 +78,7 @@
       "chapterIds": [
         "II.1"
       ],
-      "descriptionHtml": "<p>[II]&#39;s account: the university, professor [S], and the first time she suspects\nthe coursework is describing something real.</p>",
+      "descriptionHtml": "<p>Sister of <a class=\"lore-link\" data-ref=\"I\">Jay</a></p>",
       "flow": [
         {
           "chapterId": "II.1",
@@ -88,27 +98,37 @@
       ],
       "pageCount": 3,
       "file": "content/lore/books/II.md",
-      "pdfName": "Ether’s Universe - [II]"
+      "pdfName": "Ether’s Universe - Hana Armac"
     },
     "III": {
       "id": "III",
-      "title": "[III]",
+      "title": "Bjorne Specter",
       "kind": "character",
       "subtitle": "0.E2026.0A.1",
       "subtitleHtml": "0.E2026.0A.1",
       "cover": "/lore-assets/covers/III.svg",
       "order": 3,
-      "characters": [],
-      "chapterIds": [],
-      "descriptionHtml": "<p>[III]&#39;s account. (To be written.)</p>",
-      "flow": [],
-      "pageCount": 0,
+      "characters": [
+        "III"
+      ],
+      "chapterIds": [
+        "interlude"
+      ],
+      "descriptionHtml": "<p>Dutch researcher</p>",
+      "flow": [
+        {
+          "chapterId": "interlude",
+          "pageIndex": 0,
+          "globalIndex": 0
+        }
+      ],
+      "pageCount": 1,
       "file": "content/lore/books/III.md",
-      "pdfName": "Ether’s Universe - [III]"
+      "pdfName": "Ether’s Universe - Bjorne Specter"
     },
     "S": {
       "id": "S",
-      "title": "[S]",
+      "title": "Raafar Kemmett",
       "kind": "character",
       "subtitle": "0.S0.0A.1",
       "subtitleHtml": "0.S0.0A.1",
@@ -116,7 +136,8 @@
       "order": 4,
       "characters": [],
       "chapterIds": [
-        "prologue"
+        "prologue",
+        "solvergence"
       ],
       "descriptionHtml": "<p>[S]&#39;s account. (To be written.)</p>",
       "flow": [
@@ -139,11 +160,16 @@
           "chapterId": "prologue",
           "pageIndex": 3,
           "globalIndex": 3
+        },
+        {
+          "chapterId": "solvergence",
+          "pageIndex": 0,
+          "globalIndex": 4
         }
       ],
-      "pageCount": 4,
+      "pageCount": 5,
       "file": "content/lore/books/S.md",
-      "pdfName": "Ether’s Universe - [S]"
+      "pdfName": "Ether’s Universe - Raafar Kemmett"
     },
     "main": {
       "id": "main",
@@ -162,7 +188,10 @@
       ],
       "chapterIds": [
         "prologue",
-        "II.1"
+        "II.1",
+        "incident",
+        "interlude",
+        "solvergence"
       ],
       "descriptionHtml": "<p>A mind incapable of being reprogrammed is a vulnerable one. But you are never more vulnerable when you are being reprogrammed! Whether this is self-inflicted or is done so by your environment is of little consequence. After you&#39;re in a more stable state, can you more closely represent what reality is?</p>",
       "flow": [
@@ -200,9 +229,24 @@
           "chapterId": "II.1",
           "pageIndex": 2,
           "globalIndex": 6
+        },
+        {
+          "chapterId": "incident",
+          "pageIndex": 0,
+          "globalIndex": 7
+        },
+        {
+          "chapterId": "interlude",
+          "pageIndex": 0,
+          "globalIndex": 8
+        },
+        {
+          "chapterId": "solvergence",
+          "pageIndex": 0,
+          "globalIndex": 9
         }
       ],
-      "pageCount": 7,
+      "pageCount": 10,
       "file": "content/lore/books/main.md",
       "pdfName": "Ether’s Universe - The Main Story"
     }
@@ -224,7 +268,7 @@
       ],
       "pages": [
         {
-          "html": "<p class=\"lore-page__header\"><em>It&#39;s difficult to imagine what life is like without certain technologies. They transform our world. They were once radical, and now they are obvious. For our parents it was the coming of computers and daresay the internet. For us it is its natural expansion as what is now known as the <a class=\"lore-link\" data-ref=\"ether\">Ether</a>.</em><span class=\"lore-page__header-by\"><strong>2032</strong></span></p>\n<p>The door swung open loudly. Taking everyone&#39;s attention in the room for a brief moment. All the way in the back of the room sat two students who recognized the person who just entered.</p>\n<p>&quot;Perfectly on time <a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a>!&quot; shouted one of the two.</p>\n<p>&quot;No need to embarass him further <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a>&quot;. Said the other one.</p>\n<p>&quot;There is in fact every need to embarass him further,&quot; teasingly adding in a slow voice: &quot;<a class=\"lore-link\" data-ref=\"II\">[II]</a>&quot;.</p>\n<p><a class=\"lore-link\" data-ref=\"II\">[II]</a> rolled her eyes in an over-the-top way.</p>\n<p>&quot;A you&#39;re like this because it&#39;s a hoodie-day. I see.&quot; he fired at her.</p>\n<p>&quot;You&#39;re making friends today.&quot; she shot a glance up, bringing the pen in her hand to her lips. &quot;But you&#39;re right, it is in fact a hoodie-day.&quot;</p>\n<p>&quot;Ah, here he comes waddling in&quot; said <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> as their friend came up the stairs running towards them.</p>\n<p>Seeming to need air incredibly badly, out of breath, he quickly said: &quot;You guys got-to see this.&quot;</p>\n<p>At the same time <a class=\"lore-link\" data-ref=\"II\">[II]</a> and <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> started speaking:</p>",
+          "html": "<p class=\"lore-page__header\"><em>It&#39;s difficult to imagine what life is like without certain technologies. They transform our world. They were once radical, and now they are obvious. For our parents it was the coming of computers and daresay the internet. For us it is its natural expansion as what is now known as the <a class=\"lore-link\" data-ref=\"ether\">Ether</a>.</em><span class=\"lore-page__header-by\"><strong>2032</strong></span></p>\n<p>The door swung open loudly. Taking everyone&#39;s attention in the room for a brief moment. All the way in the back of the room sat two students who recognized the person who just entered.</p>\n<p>&quot;Perfectly on time <a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a>!&quot; shouted one of the two.</p>\n<p>&quot;No need to embarass him further <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a>&quot;. Said the other one.</p>\n<p>&quot;There is in fact every need to embarass him further,&quot; teasingly adding in a slow voice: &quot;<a class=\"lore-link\" data-ref=\"II\">Hana</a>&quot;.</p>\n<p><a class=\"lore-link\" data-ref=\"II\">Hana</a> rolled her eyes in an over-the-top way.</p>\n<p>&quot;A you&#39;re like this because it&#39;s a hoodie-day. I see.&quot; he fired at her.</p>\n<p>&quot;You&#39;re making friends today.&quot; she shot a glance up, bringing the pen in her hand to her lips. &quot;But you&#39;re right, it is in fact a hoodie-day.&quot;</p>\n<p>&quot;Ah, here he comes waddling in&quot; said <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> as their friend came up the stairs running towards them.</p>\n<p>Seeming to need air incredibly badly, out of breath, he quickly said: &quot;You guys got-to see this.&quot;</p>\n<p>At the same time <a class=\"lore-link\" data-ref=\"II\">Hana</a> and <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> started speaking:</p>",
           "refs": [
             "ether",
             "IIC",
@@ -234,7 +278,7 @@
           "factIds": []
         },
         {
-          "html": "<p>&quot;I am seeing it.&quot;</p>\n<p>&quot;See what?&quot;</p>\n<p>They exchanged a quick glance, after which <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> shrugged.</p>\n<p>&quot;You guys got-to see this.&quot; he repeated even faster.</p>\n<p>&quot;See what?&quot; repeated <a class=\"lore-link\" data-ref=\"II\">[II]</a> too</p>\n<p>&quot;We&#39;re supposed to be starting Distributed Systems 5 minutes ago.&quot; said <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> dismissively.</p>\n<p>&quot;No seriously, here.&quot; as <a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> quickly opened his backpack. And took out his laptop.</p>\n<p>&quot;I got told by <a class=\"lore-link\" data-ref=\"IIE\">IIE</a> about this just now. Apparently there&#39;s this new game - well he told me it was kind of a game or something - called the <a class=\"lore-link\" data-ref=\"ether\">Ether</a>.&quot;</p>\n<p>&quot;A game? The Ether as in The Nether? Minecraft?&quot; said <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> jokingly.</p>\n<p>In a sarcastic tone the friend replied with &quot;Yeah, yeah, of course, exactly, The Nether...&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"II\">[II]</a> intruigingly said: &quot;As in the luminif- something aether? The physics thing? But then a ... game?&quot;</p>\n<p>Before the friend could respond <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> shot a random: &quot;Well <a class=\"lore-link\" data-ref=\"IIE\">IIE</a>&#39;s family is from The Netherlands right? Or should I say The Etherlands? That must be where they got the name from.&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"II\">[II]</a> now looked at him once more glaringly, which caused a second shrug.</p>",
+          "html": "<p>&quot;I am seeing it.&quot;</p>\n<p>&quot;See what?&quot;</p>\n<p>They exchanged a quick glance, after which <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> shrugged.</p>\n<p>&quot;You guys got-to see this.&quot; he repeated even faster.</p>\n<p>&quot;See what?&quot; repeated <a class=\"lore-link\" data-ref=\"II\">Hana</a> too</p>\n<p>&quot;We&#39;re supposed to be starting Distributed Systems 5 minutes ago.&quot; said <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> dismissively.</p>\n<p>&quot;No seriously, here.&quot; as <a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> quickly opened his backpack. And took out his laptop.</p>\n<p>&quot;I got told by <a class=\"lore-link\" data-ref=\"IIE\">IIE</a> about this just now. Apparently there&#39;s this new game - well he told me it was kind of a game or something - called the <a class=\"lore-link\" data-ref=\"ether\">Ether</a>.&quot;</p>\n<p>&quot;A game? The Ether as in The Nether? Minecraft?&quot; said <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> jokingly.</p>\n<p>In a sarcastic tone the friend replied with &quot;Yeah, yeah, of course, exactly, The Nether...&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"II\">Hana</a> intruigingly said: &quot;As in the luminif- something aether? The physics thing? But then a ... game?&quot;</p>\n<p>Before the friend could respond <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> shot a random: &quot;Well <a class=\"lore-link\" data-ref=\"IIE\">IIE</a>&#39;s family is from The Netherlands right? Or should I say The Etherlands? That must be where they got the name from.&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"II\">Hana</a> now looked at him once more glaringly, which caused a second shrug.</p>",
           "refs": [
             "IIB",
             "II",
@@ -252,6 +296,50 @@
       ],
       "file": "content/lore/chapters/II.1.md"
     },
+    "incident": {
+      "id": "incident",
+      "title": "incident",
+      "pov": "I",
+      "summary": "",
+      "characters": [
+        "I"
+      ],
+      "books": [
+        "main",
+        "I"
+      ],
+      "pages": [
+        {
+          "html": "",
+          "refs": [],
+          "factIds": []
+        }
+      ],
+      "file": "content/lore/chapters/incident.md"
+    },
+    "interlude": {
+      "id": "interlude",
+      "title": "Interlude",
+      "pov": "III",
+      "summary": "",
+      "characters": [
+        "III"
+      ],
+      "books": [
+        "III",
+        "main"
+      ],
+      "pages": [
+        {
+          "html": "<p class=\"lore-page__header\"><em><strong>Regramance</strong> - the state of reaching total reprogrammability. Criticality. A systems ability operate as a universal computer. In psychological terms partially achievable through means of psychosis.</em><span class=\"lore-page__header-by\"><strong><a class=\"lore-link\" data-ref=\"2200.A\">23rd century Ludus Dictionary</a></strong></span></p>",
+          "refs": [
+            "2200.A"
+          ],
+          "factIds": []
+        }
+      ],
+      "file": "content/lore/chapters/interlude.md"
+    },
     "prologue": {
       "id": "prologue",
       "title": "Prologue",
@@ -268,24 +356,26 @@
       ],
       "pages": [
         {
-          "html": "<p class=\"lore-page__header\"><em>A mind incapable of being reprogrammed is a vulnerable one. But you are never more vulnerable when you are being reprogrammed! Whether this is self-inflicted or is done so by your environment is of little consequence. After you&#39;re in a more stable state, can you more closely represent what reality is?</em><span class=\"lore-page__header-by\"><strong>Ether&#39;s Bicentennial address 2247</strong></span></p>\n<p>The sun burned brightly even though it was an early spring day. In particular it seemed the rays of light had chosen a particular person that day, casually sitting on a bench in a small park. Perhaps it was the fact that he stood out particularly against the background. The brightest of green colors around him, against his casual black outfit which blended well with his skin. He remembered not exactly how he got there... by the time he became aware of himself, it seemed an age of the universe had gone by.</p>\n<p>Something gravitated him towards where he was now, though that too he couldn&#39;t recall. The only thing he could remember was the constant state of day, and the stories of others playing out in front of him.</p>\n<p>He could imagine the construction of the park, whilst he sat there in its center. - He had seen it being built after all - People coming and going all throughout that long day.</p>\n<p>Most were children, whose entire histories were being shaped within the park. Friendships born and die. The occasional fight had caused as much. Some groups larger than others. Even a pair, seemingly sisters, one younger than the other, were playing in one corner of the park.</p>\n<p>Nothing striked him particularly about any of the groups, of course the children didn&#39;t know who he was anyway. The occasional student wondered in the park, a few of them close to that sisterly pair. But they didn&#39;t seem to notice him either.</p>",
+          "html": "<p class=\"lore-page__header\"><em>A mind incapable of being reprogrammed is a vulnerable one. But you are never more vulnerable when you are being reprogrammed! Whether this is self-inflicted or is done so by your environment is of little consequence. After you&#39;re in a more stable state, can you more closely represent what reality is?</em><span class=\"lore-page__header-by\"><strong>Ether&#39;s <a class=\"lore-link\" data-ref=\"2247.A\">Bicentennial address</a> 2247</strong></span></p>\n<p>The sun burned brightly even though it was an early spring day. In particular it seemed the rays of light had chosen a particular person that day, casually sitting on a bench in a small park. Perhaps it was the fact that he stood out particularly against the background. The brightest of green colors around him, against his casual black outfit which blended well with his skin. He remembered not exactly how he got there... by the time he became aware of himself, it seemed an age of the universe had gone by.</p>\n<p>Something gravitated him towards where he was now, though that too he couldn&#39;t recall. The only thing he could remember was the constant state of day, and the stories of others playing out in front of him. Sitting at the park&#39;s center, with a good memory and vivid imagniation, he saw the park&#39;s construction unfold as it had through its lifetime. - He had seen it being built after all.</p>\n<p>There were people coming and going throughout that long day.</p>\n<p>Most were children, whose entire histories were being shaped within the park. Friendships born and die. The occasional fight had caused as much. Some groups larger than others. </p>\n<p>He remember quite vividly that some day he had directed one of the </p>\n<p>Even a pair, seemingly sisters, one younger than the other, were playing in one corner of the park.</p>",
+          "refs": [
+            "2247.A"
+          ],
+          "factIds": []
+        },
+        {
+          "html": "<p>Nothing striked him particularly about any of the groups, of course the children didn&#39;t know who he was anyway. The occasional student wondered in the park, a few of them close to that sisterly pair. But they didn&#39;t seem to notice him either.</p>\n<p>Until at one point, he knew not what caused it, the elder of the sisters seemed to take the hand of one of those students. Together they explored the park. And naturally, they ended up where he was sitting.</p>\n<p>The child tugged at his knee.</p>\n<p>&quot;Mister, mister&quot;</p>\n<p>The student quickly took her hand away and said &quot;I&#39;m sorry professor. She&#39;s a little eager this one.&quot;</p>\n<p>He smiled. And slowly turned towards the girl. &quot;What is it, little one?&quot;</p>\n<p>It seemed like her original courage dissappeared as quickly as it had come to her as she quickly grabbed the leg of the student in shame.</p>\n<p>A quick laugh also came across the student&#39;s face. &quot;She wants to know who you are professor.&quot;</p>\n<p>...</p>\n<p>&quot;Professor, professor?&quot; the students voice echoed into nothing.</p>\n<p>...</p>\n<p>The next instant he found himself, still on a bench, but in a completely different environment. Students scurrying all around him, though unlike the one from earlier, these ones barely recognized his existance.</p>",
           "refs": [],
           "factIds": []
         },
         {
-          "html": "<p>Until at one point, he knew not what caused it, the elder of the sisters seemed to take the hand of one of those students. Together they explored the park. And naturally, they ended up where he was sitting.</p>\n<p>The child tugged at his knee.</p>\n<p>&quot;Mister, mister&quot;</p>\n<p>The student quickly took her hand away and said &quot;I&#39;m sorry professor. She&#39;s a little eager this one.&quot;</p>\n<p>He smiled. And slowly turned towards the girl. &quot;What is it, little one?&quot;</p>\n<p>It seemed like her original courage dissappeared as quickly as it had come to her as she quickly grabbed the leg of the student in shame.</p>\n<p>A quick laugh also came across the student&#39;s face. &quot;She wants to know who you are professor.&quot;</p>\n<p>...</p>\n<p>&quot;Professor, professor?&quot; the students voice echoed into nothing.</p>\n<p>...</p>\n<p>The next instant he found himself, still on a bench, but in a completely different environment. Students scurrying all around him, though unlike the one from earlier, these ones barely recognized his existance.</p>\n<p>Once the hall cleared, still feeling dissociated. Another - this time demanding voice - called out to him.</p>\n<p>&quot;Professor&quot;... &quot;Professor!&quot;</p>",
-          "refs": [],
-          "factIds": []
-        },
-        {
-          "html": "<p>He came to his senses and looked up at the strong gravity of the voice. Curious to see what could have possibly produced it.</p>\n<p>&quot;Ah, <a class=\"lore-link\" data-ref=\"S\">[S]</a>! You&#39;re finally here with me.&quot;</p>\n<p>Evidently it matched the only person standing nearby, ponytailed with a distinct set of glasses, she looked almost the exact opposite of <a class=\"lore-link\" data-ref=\"S\">[S]</a>.</p>\n<p>&quot;I&#39;ve been expecting you!&quot; she said while pointing her finger at him while a big smile struck her face.</p>\n<p>&quot;We&#39;ve got a lot to learn from you,&quot; as she forcefully took his hand and lifted him up with a small grunt. &quot;and not a lot of time to do it.&quot;</p>\n<p>&quot;Now, 21 standard years ago.&quot; she stopped for a brief moment. And interrupted herself with: &quot;Do you call them standard years yet?&quot; - &quot;No, no, perhaps not. Years then. 21 years.&quot; </p>\n<p>Looking at him briefly. Giving a hand gesture to start moving.</p>\n<p>&quot;Like I was saying. 21 years ago I first heard about you. And recently we&#39;ve been busy at getting the other professors at the university up to speed with your work. Of course it might take a long while before they&#39;re there. But in the meantime I&#39;d like to get you started with your program for the students who&#39;ve already come here - thanks to you. Now as I understand it, now that you&#39;ve got something working, you&#39;re planning to massively upscale the number of students that follow your program?&quot;</p>\n<p>He nodded. Though still in his dazy spell, he followed her as they walked the hallways of the university.</p>\n<p>&quot;Good. I&#39;ll give you access to the resources I have at my disposal which will hopefully grant you proper time to make that work.&quot;</p>",
+          "html": "<p>Once the hall cleared, still feeling dissociated. Another - this time demanding voice - called out to him.</p>\n<p>&quot;Professor&quot;... &quot;Professor!&quot;</p>\n<p>He came to his senses and looked up at the strong gravity of the voice. Curious to see what could have possibly produced it.</p>\n<p>&quot;Ah, <a class=\"lore-link\" data-ref=\"S\">Raafar</a>! You&#39;re finally here with me.&quot;</p>\n<p>Evidently it matched the only person standing nearby, ponytailed with a distinct set of glasses, she looked almost the exact opposite of <a class=\"lore-link\" data-ref=\"S\">Raafar</a>.</p>\n<p>&quot;I&#39;ve been expecting you!&quot; she said while pointing her finger at him while a big smile struck her face.</p>\n<p>&quot;We&#39;ve got a lot to learn from you,&quot; as she forcefully took his hand and lifted him up with a small grunt. &quot;and not a lot of time to do it.&quot;</p>\n<p>&quot;Now, 21 standard years ago.&quot; she stopped for a brief moment. And interrupted herself with: &quot;Do you call them standard years yet?&quot; - &quot;No, no, perhaps not - I get these things confused from time to time. Years then. 21 years.&quot; </p>\n<p>Looking at him briefly. Giving a hand gesture to start moving.</p>\n<p>&quot;Like I was saying. 21 years ago I first heard about you. And recently we&#39;ve been busy at getting the other professors at the university up to speed with your work. Of course it might take a long while before they&#39;re there. But in the meantime I&#39;d like to get you started with your program for the students who&#39;ve already come here - thanks to you. Now as I understand it, now that you&#39;ve got something working, you&#39;re planning to massively upscale the number of students that follow your program?&quot;</p>",
           "refs": [
             "S"
           ],
           "factIds": []
         },
         {
-          "html": "<p>She continued. &quot;Now personally, I want to know how you got started in the first place. But we must first allow you to get this experiment, your &#39;system&#39; as you call it? Up and running properly. I&#39;ve got a meeting coming up with a couple of the other universities and they&#39;re all very excited about the prospects.&quot;</p>\n<p>They neared an auditorium, before going inside she stopped.</p>\n<p>&quot;Oh, and I almost forgot, I&#39;m called <a class=\"lore-link\" data-ref=\"B\">[B]</a>. So now you know how to refer to me. This thing has got me quite busy, I&#39;ll let you know how that meeting goes. For now, we&#39;ve got a room full of technically inclined students waiting to hear the latest from you. One word of caution though, education has stagnated across the universities and your new system might ruffle some feathers.&quot;</p>\n<p>And just like that she was gone.</p>\n<p><a class=\"lore-link\" data-ref=\"S\">[S]</a> stood there for a little while. Before heading towards the large door of the auditorium and placing his hand on the handle.</p>",
+          "html": "<p>He nodded. Though still in his dazy spell, he followed her as they walked the hallways of the university.</p>\n<p>&quot;Good. I&#39;ll give you access to the resources I have at my disposal which will hopefully grant you proper time to make that work.&quot;</p>\n<p>She continued. &quot;Now personally, I want to know how you got started in the first place. But we must first allow you to get this experiment, your &#39;system&#39; as you call it? Up and running properly. I&#39;ve got a meeting coming up with a couple of the other universities and they&#39;re all very excited about the prospects.&quot;</p>\n<p>They neared an auditorium, before going inside she stopped.</p>\n<p>&quot;Oh, and I almost forgot, I&#39;m called <a class=\"lore-link\" data-ref=\"B\">Kyra</a>. So now you know how to refer to me. This thing has got me quite busy, I&#39;ll let you know how that meeting goes. For now, we&#39;ve got a room full of technically inclined students waiting to hear the latest from you. One word of caution though, education has stagnated across the universities and your new system might ruffle some feathers.&quot;</p>\n<p>And just like that she was gone.</p>\n<p><a class=\"lore-link\" data-ref=\"S\">Raafar</a> stood there for a little while. Before heading towards the large door of the auditorium and placing his hand on the handle.</p>",
           "refs": [
             "B",
             "S"
@@ -294,13 +384,36 @@
         }
       ],
       "file": "content/lore/chapters/prologue.md"
+    },
+    "solvergence": {
+      "id": "solvergence",
+      "title": "??",
+      "pov": "S",
+      "summary": "",
+      "characters": [
+        "S"
+      ],
+      "books": [
+        "main",
+        "S"
+      ],
+      "pages": [
+        {
+          "html": "<p class=\"lore-page__header\"><em>Your entire reality, your entire story, - all of it - just a translation for what was actually happening.</em><span class=\"lore-page__header-by\"><strong><a class=\"lore-link\" data-ref=\"III\">Bjorne</a> 2274</strong></span></p>",
+          "refs": [
+            "III"
+          ],
+          "factIds": []
+        }
+      ],
+      "file": "content/lore/chapters/solvergence.md"
     }
   },
   "entities": {
     "B": {
       "id": "B",
       "type": "character",
-      "name": "[B]",
+      "name": "Kyra",
       "role": "Head of the University",
       "age": null,
       "image": "/lore-assets/characters/B.svg",
@@ -313,7 +426,7 @@
     "I": {
       "id": "I",
       "type": "character",
-      "name": "[I]",
+      "name": "Jay",
       "role": "Highschool student",
       "age": 16,
       "image": "/lore-assets/characters/I.svg",
@@ -369,7 +482,7 @@
         "parent of [[I]] and [[II]]"
       ],
       "body": "Parent to [[I]] and [[II]].",
-      "descriptionHtml": "<p>Parent to <a class=\"lore-link\" data-ref=\"I\">[I]</a> and <a class=\"lore-link\" data-ref=\"II\">[II]</a>.</p>",
+      "descriptionHtml": "<p>Parent to <a class=\"lore-link\" data-ref=\"I\">Jay</a> and <a class=\"lore-link\" data-ref=\"II\">Hana</a>.</p>",
       "refs": [
         "I",
         "II"
@@ -378,7 +491,7 @@
     "II": {
       "id": "II",
       "type": "character",
-      "name": "[II]",
+      "name": "Hana",
       "role": "University student — Computer Science",
       "age": 24,
       "image": "/lore-assets/characters/II.svg",
@@ -469,7 +582,7 @@
     "III": {
       "id": "III",
       "type": "character",
-      "name": "[III]",
+      "name": "Bjorne",
       "role": "A researcher at Ether.",
       "age": null,
       "image": "/lore-assets/characters/III.svg",
@@ -482,7 +595,7 @@
     "S": {
       "id": "S",
       "type": "character",
-      "name": "[S]",
+      "name": "Raafar",
       "role": "Professor",
       "age": null,
       "image": "/lore-assets/characters/S.svg",
@@ -490,6 +603,45 @@
       "relations": [],
       "body": "A professor. Uncanny in a way nobody can quite name — and somehow everyone you\nmeet turns out to have been his student.",
       "descriptionHtml": "<p>A professor. Uncanny in a way nobody can quite name — and somehow everyone you\nmeet turns out to have been his student.</p>",
+      "refs": []
+    },
+    "2054.A": {
+      "id": "2054.A",
+      "type": "concept",
+      "name": "The Future of Preservation",
+      "role": "",
+      "age": null,
+      "image": null,
+      "aliases": [],
+      "relations": [],
+      "body": "*Then there is the possibility of the universe allowing physical access to history. Or must we always actively preserve? Exciting the world would be where preservation would be less costly, but the extend to which we would keep records would border on a disorder. We would put version control on the entire universe if we could - that is how much we value history.*",
+      "descriptionHtml": "<p><em>Then there is the possibility of the universe allowing physical access to history. Or must we always actively preserve? Exciting the world would be where preservation would be less costly, but the extend to which we would keep records would border on a disorder. We would put version control on the entire universe if we could - that is how much we value history.</em></p>",
+      "refs": []
+    },
+    "2200.A": {
+      "id": "2200.A",
+      "type": "concept",
+      "name": "23rd century Ludus Dictionary",
+      "role": "",
+      "age": null,
+      "image": null,
+      "aliases": [],
+      "relations": [],
+      "body": "*Regramance - the state of reaching total reprogrammability. Criticality. A systems ability operate as a universal computer. In psychological terms achievable through means of psychosis.*\n**23rd century Ludus Dictionary**",
+      "descriptionHtml": "<p><em>Regramance - the state of reaching total reprogrammability. Criticality. A systems ability operate as a universal computer. In psychological terms achievable through means of psychosis.</em>\n<strong>23rd century Ludus Dictionary</strong></p>",
+      "refs": []
+    },
+    "2247.A": {
+      "id": "2247.A",
+      "type": "concept",
+      "name": "Bicentennial address",
+      "role": "",
+      "age": null,
+      "image": null,
+      "aliases": [],
+      "relations": [],
+      "body": "*A mind incapable of being reprogrammed is a vulnerable one. But you are never more vulnerable when you are being reprogrammed! Whether this is self-inflicted or is done so by your environment is of little consequence. After you're in a more stable state, can you more closely represent what reality is?*",
+      "descriptionHtml": "<p><em>A mind incapable of being reprogrammed is a vulnerable one. But you are never more vulnerable when you are being reprogrammed! Whether this is self-inflicted or is done so by your environment is of little consequence. After you&#39;re in a more stable state, can you more closely represent what reality is?</em></p>",
       "refs": []
     },
     "university": {
@@ -502,7 +654,7 @@
       "aliases": [],
       "relations": [],
       "body": "Where [[II]] studies, [[S]] teaches, and [[B]] presides.",
-      "descriptionHtml": "<p>Where <a class=\"lore-link\" data-ref=\"II\">[II]</a> studies, <a class=\"lore-link\" data-ref=\"S\">[S]</a> teaches, and <a class=\"lore-link\" data-ref=\"B\">[B]</a> presides.</p>",
+      "descriptionHtml": "<p>Where <a class=\"lore-link\" data-ref=\"II\">Hana</a> studies, <a class=\"lore-link\" data-ref=\"S\">Raafar</a> teaches, and <a class=\"lore-link\" data-ref=\"B\">Kyra</a> presides.</p>",
       "refs": [
         "II",
         "S",
@@ -519,7 +671,7 @@
       "aliases": [],
       "relations": [],
       "body": "The research outfit [[III]] works for.",
-      "descriptionHtml": "<p>The research outfit <a class=\"lore-link\" data-ref=\"III\">[III]</a> works for.</p>",
+      "descriptionHtml": "<p>The research outfit <a class=\"lore-link\" data-ref=\"III\">Bjorne</a> works for.</p>",
       "refs": [
         "III"
       ]

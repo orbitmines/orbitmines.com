@@ -62,3 +62,31 @@ Before the friend could respond [[IIB]] shot a random: "Well [[IIE]]'s family is
 
 "Hell if I know where they got the name from, what does it matter? Let me just show you."
 
+[[IIC]] quickly jumped in between them, gestured to [[IIB]] to move seats, which he relucantedly did. In all haste grabbing his laptop out of his bag. [[IIC]] settled quickly in his newly acquired seat.
+
+Switching off his sarcastic tone [[IIB]] said: "So, why all the rush to show us a game? If I recall correctly you're more the type to thrive in bookform."
+
+[[IIC]] taking deep breaths in between, continued with: "Well, it's not really a game. Well, it is. But.."
+
+[[II]] cut him off curiously: "So what is it?"
+
+[[IIC]] took one last deep breath and said: "Here link up" as he put his headphones in front of him. The other two quickly grabbed theirs from their necks and tapped their headphones on his'.
+
+"Here, a fresh session." [[IIC]] said after opening up his laptop, which booted directly unto a black screen.
+
+"There's nothing on the screen." [[IIB]] quickly shot in the group.
+
+[[II]] continued: "I suppose that's the point?"
+
+"It is." [[IIC]] said.
+
+"Here, take it" offering his laptop to [[II]], who took it.
+
+"So, what exactly am I supposed to do?"
+
+"You play."
+
+[[II]] gave a confused look. But interpreted it appropriately, her hands intuitively going towards the keyboard to move how one would move in any game she knew well.
+
+
+
