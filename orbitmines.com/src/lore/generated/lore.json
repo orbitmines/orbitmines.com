@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T11:38:27.655Z",
+  "generatedAt": "2026-12-02T16:21:51.661Z",
   "books": {
     "B": {
       "id": "B",
@@ -34,9 +34,14 @@
           "chapterId": "prologue",
           "pageIndex": 3,
           "globalIndex": 3
+        },
+        {
+          "chapterId": "prologue",
+          "pageIndex": 4,
+          "globalIndex": 4
         }
       ],
-      "pageCount": 4,
+      "pageCount": 5,
       "file": "content/lore/books/B.md",
       "pdfName": "Ether’s Universe - Kyra Empson"
     },
@@ -94,9 +99,14 @@
           "chapterId": "II.1",
           "pageIndex": 2,
           "globalIndex": 2
+        },
+        {
+          "chapterId": "II.1",
+          "pageIndex": 3,
+          "globalIndex": 3
         }
       ],
-      "pageCount": 3,
+      "pageCount": 4,
       "file": "content/lore/books/II.md",
       "pdfName": "Ether’s Universe - Hana Armac"
     },
@@ -162,12 +172,17 @@
           "globalIndex": 3
         },
         {
+          "chapterId": "prologue",
+          "pageIndex": 4,
+          "globalIndex": 4
+        },
+        {
           "chapterId": "solvergence",
           "pageIndex": 0,
-          "globalIndex": 4
+          "globalIndex": 5
         }
       ],
-      "pageCount": 5,
+      "pageCount": 6,
       "file": "content/lore/books/S.md",
       "pdfName": "Ether’s Universe - Raafar Kemmett"
     },
@@ -216,37 +231,47 @@
           "globalIndex": 3
         },
         {
-          "chapterId": "II.1",
-          "pageIndex": 0,
+          "chapterId": "prologue",
+          "pageIndex": 4,
           "globalIndex": 4
         },
         {
           "chapterId": "II.1",
-          "pageIndex": 1,
+          "pageIndex": 0,
           "globalIndex": 5
         },
         {
           "chapterId": "II.1",
-          "pageIndex": 2,
+          "pageIndex": 1,
           "globalIndex": 6
+        },
+        {
+          "chapterId": "II.1",
+          "pageIndex": 2,
+          "globalIndex": 7
+        },
+        {
+          "chapterId": "II.1",
+          "pageIndex": 3,
+          "globalIndex": 8
         },
         {
           "chapterId": "incident",
           "pageIndex": 0,
-          "globalIndex": 7
+          "globalIndex": 9
         },
         {
           "chapterId": "interlude",
           "pageIndex": 0,
-          "globalIndex": 8
+          "globalIndex": 10
         },
         {
           "chapterId": "solvergence",
           "pageIndex": 0,
-          "globalIndex": 9
+          "globalIndex": 11
         }
       ],
-      "pageCount": 10,
+      "pageCount": 12,
       "file": "content/lore/books/main.md",
       "pdfName": "Ether’s Universe - The Main Story"
     }
@@ -289,8 +314,19 @@
           "factIds": []
         },
         {
-          "html": "<p>&quot;Hell if I know where they got the name from, what does it matter? Let me just show you.&quot;</p>",
-          "refs": [],
+          "html": "<p>&quot;Hell if I know where they got the name from, what does it matter? Let me just show you.&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> quickly jumped in between them, gestured to <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> to move seats, which he relucantedly did. In all haste grabbing his laptop out of his bag. <a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> settled quickly in his newly acquired seat.</p>\n<p>Switching off his sarcastic tone <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> said: &quot;So, why all the rush to show us a game? If I recall correctly you&#39;re more the type to thrive in bookform.&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> taking deep breaths in between, continued with: &quot;Well, it&#39;s not really a game. Well, it is. But..&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"II\">Hana</a> cut him off curiously: &quot;So what is it?&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> took one last deep breath and said: &quot;Here link up&quot; as he put his headphones in front of him. The other two quickly grabbed theirs from their necks and tapped their headphones on his&#39;.</p>\n<p>&quot;Here, a fresh session.&quot; <a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> said after opening up his laptop, which booted directly unto a black screen.</p>\n<p>&quot;There&#39;s nothing on the screen.&quot; <a class=\"lore-link\" data-ref=\"IIB\">[IIB]</a> quickly shot in the group.</p>\n<p><a class=\"lore-link\" data-ref=\"II\">Hana</a> continued: &quot;I suppose that&#39;s the point?&quot;</p>\n<p>&quot;It is.&quot; <a class=\"lore-link\" data-ref=\"IIC\">[IIC]</a> said.</p>\n<p>&quot;Here, take it&quot; offering his laptop to <a class=\"lore-link\" data-ref=\"II\">Hana</a>, who took it.</p>\n<p>&quot;So, what exactly am I supposed to do?&quot;</p>",
+          "refs": [
+            "IIC",
+            "IIB",
+            "II"
+          ],
+          "factIds": []
+        },
+        {
+          "html": "<p>&quot;You play.&quot;</p>\n<p><a class=\"lore-link\" data-ref=\"II\">Hana</a> gave a confused look. But interpreted it appropriately, her hands intuitively going towards the keyboard to move how one would move in any game she knew well.</p>",
+          "refs": [
+            "II"
+          ],
           "factIds": []
         }
       ],
@@ -356,26 +392,31 @@
       ],
       "pages": [
         {
-          "html": "<p class=\"lore-page__header\"><em>A mind incapable of being reprogrammed is a vulnerable one. But you are never more vulnerable when you are being reprogrammed! Whether this is self-inflicted or is done so by your environment is of little consequence. After you&#39;re in a more stable state, can you more closely represent what reality is?</em><span class=\"lore-page__header-by\"><strong>Ether&#39;s <a class=\"lore-link\" data-ref=\"2247.A\">Bicentennial address</a> 2247</strong></span></p>\n<p>The sun burned brightly even though it was an early spring day. In particular it seemed the rays of light had chosen a particular person that day, casually sitting on a bench in a small park. Perhaps it was the fact that he stood out particularly against the background. The brightest of green colors around him, against his casual black outfit which blended well with his skin. He remembered not exactly how he got there... by the time he became aware of himself, it seemed an age of the universe had gone by.</p>\n<p>Something gravitated him towards where he was now, though that too he couldn&#39;t recall. The only thing he could remember was the constant state of day, and the stories of others playing out in front of him. Sitting at the park&#39;s center, with a good memory and vivid imagniation, he saw the park&#39;s construction unfold as it had through its lifetime. - He had seen it being built after all.</p>\n<p>There were people coming and going throughout that long day.</p>\n<p>Most were children, whose entire histories were being shaped within the park. Friendships born and die. The occasional fight had caused as much. Some groups larger than others. </p>\n<p>He remember quite vividly that some day he had directed one of the </p>\n<p>Even a pair, seemingly sisters, one younger than the other, were playing in one corner of the park.</p>",
+          "html": "<p class=\"lore-page__header\"><em>A mind incapable of being reprogrammed is a vulnerable one. But you are never more vulnerable when you are being reprogrammed! Whether this is self-inflicted or is done so by your environment is of little consequence. After you&#39;re in a more stable state, can you more closely represent what reality is?</em><span class=\"lore-page__header-by\"><strong>Ether&#39;s <a class=\"lore-link\" data-ref=\"2247.A\">Bicentennial address</a> 2247</strong></span></p>\n<p>The sun burned brightly even though it was an early spring day. In particular it seemed the rays of light had chosen a particular person that day, casually sitting on a bench in a small park. Perhaps it was the fact that he stood out particularly against the background. The brightest of green colors around him, against his casual black outfit which blended well with his skin. He remembered not exactly how he got there... by the time he became aware of himself, it seemed an age of the universe had gone by.</p>\n<p>Something gravitated him towards where he was now, though that too he couldn&#39;t recall. The only thing he could remember was the constant state of day, and the stories of others playing out in front of him. Sitting at the park&#39;s center, with a good memory and vivid imagniation, he saw the park&#39;s construction unfold as it had through its lifetime. - He had seen it being built after all.</p>\n<p>A chaotic ensemble of interacting players. Throughout that long day, construction, destruction. The battles necessary to get the park in its place. Its place where people&#39;s - mostly children&#39;s -, histories were being shaped, entirely within the confines of the park.</p>",
           "refs": [
             "2247.A"
           ],
           "factIds": []
         },
         {
-          "html": "<p>Nothing striked him particularly about any of the groups, of course the children didn&#39;t know who he was anyway. The occasional student wondered in the park, a few of them close to that sisterly pair. But they didn&#39;t seem to notice him either.</p>\n<p>Until at one point, he knew not what caused it, the elder of the sisters seemed to take the hand of one of those students. Together they explored the park. And naturally, they ended up where he was sitting.</p>\n<p>The child tugged at his knee.</p>\n<p>&quot;Mister, mister&quot;</p>\n<p>The student quickly took her hand away and said &quot;I&#39;m sorry professor. She&#39;s a little eager this one.&quot;</p>\n<p>He smiled. And slowly turned towards the girl. &quot;What is it, little one?&quot;</p>\n<p>It seemed like her original courage dissappeared as quickly as it had come to her as she quickly grabbed the leg of the student in shame.</p>\n<p>A quick laugh also came across the student&#39;s face. &quot;She wants to know who you are professor.&quot;</p>\n<p>...</p>\n<p>&quot;Professor, professor?&quot; the students voice echoed into nothing.</p>\n<p>...</p>\n<p>The next instant he found himself, still on a bench, but in a completely different environment. Students scurrying all around him, though unlike the one from earlier, these ones barely recognized his existance.</p>",
+          "html": "<p>The occasional fight had caused as much trouble as he remembered having on his own when he was younger. One such instance was a singleton splitting off from a larger group of people, only to collide with a child happily playing on their own. A terrible day that must&#39;ve been for the child. Did he interfere back then? Or was he paralyzed in thought, unable to offer aid. Or was it him who had provoked the fight in the first place? Why would he do such a thing? A curiosity he couldn&#39;t quite put his finger on.</p>\n<p>As he imagined that collission, his imagination was needed no longer, as at the same place he saw something else now. Though the season was different. He saw a pair, seemingly sisters, one younger than the other, playing harmonously in the sand. A bitter thought hit him, imagining what ill had happened there before them.</p>\n<p>Turning his head towards the others in the park, deep in thoughts racing through his mind: Nothing striked him particularly about any of the groups, of course the children didn&#39;t know who he was anyway, how much influence he had had on their lives.</p>\n<p>After a quick lookaround, none seeming to notice his perpetual staring, he returned his eyes to that sisterly pair. They were no longer alone. A small group of students - he was sure - gathered around them. The longer he stared in their direction, the more students gathered around them. Was it just a coincidence? Were the two sisters oblivious to their presence also? </p>\n<p>At one point, he knew not what caused it, the elder of the sisters seemed to take the hand of one of those students. - Clearly not a coincidence then - Together they explored the park. And naturally, they ended up where he was sitting.</p>\n<p>The child tugged at his knee.</p>\n<p>&quot;Mister, mister&quot;</p>",
           "refs": [],
           "factIds": []
         },
         {
-          "html": "<p>Once the hall cleared, still feeling dissociated. Another - this time demanding voice - called out to him.</p>\n<p>&quot;Professor&quot;... &quot;Professor!&quot;</p>\n<p>He came to his senses and looked up at the strong gravity of the voice. Curious to see what could have possibly produced it.</p>\n<p>&quot;Ah, <a class=\"lore-link\" data-ref=\"S\">Raafar</a>! You&#39;re finally here with me.&quot;</p>\n<p>Evidently it matched the only person standing nearby, ponytailed with a distinct set of glasses, she looked almost the exact opposite of <a class=\"lore-link\" data-ref=\"S\">Raafar</a>.</p>\n<p>&quot;I&#39;ve been expecting you!&quot; she said while pointing her finger at him while a big smile struck her face.</p>\n<p>&quot;We&#39;ve got a lot to learn from you,&quot; as she forcefully took his hand and lifted him up with a small grunt. &quot;and not a lot of time to do it.&quot;</p>\n<p>&quot;Now, 21 standard years ago.&quot; she stopped for a brief moment. And interrupted herself with: &quot;Do you call them standard years yet?&quot; - &quot;No, no, perhaps not - I get these things confused from time to time. Years then. 21 years.&quot; </p>\n<p>Looking at him briefly. Giving a hand gesture to start moving.</p>\n<p>&quot;Like I was saying. 21 years ago I first heard about you. And recently we&#39;ve been busy at getting the other professors at the university up to speed with your work. Of course it might take a long while before they&#39;re there. But in the meantime I&#39;d like to get you started with your program for the students who&#39;ve already come here - thanks to you. Now as I understand it, now that you&#39;ve got something working, you&#39;re planning to massively upscale the number of students that follow your program?&quot;</p>",
+          "html": "<p>The student quickly took her hand away and said &quot;I&#39;m sorry professor. She&#39;s a little eager this one.&quot;</p>\n<p>He smiled. And slowly turned towards the girl. &quot;What is it, little one?&quot;</p>\n<p>It seemed like her original courage dissappeared as quickly as it had come to her as she quickly grabbed the leg of the student in shame.</p>\n<p>A quick laugh also came across the student&#39;s face. &quot;She wants to know who you are professor.&quot;</p>\n<p>...</p>\n<p>&quot;Professor, professor?&quot; the students voice echoed into nothing.</p>\n<p>...</p>\n<p>The next instant he found himself, still on a bench, but in a completely different environment. Students scurrying all around him, though unlike the one from earlier, these ones barely recognized his existance.</p>\n<p>Once the hall cleared, still feeling dissociated. Another - this time demanding voice - called out to him.</p>\n<p>&quot;Professor&quot;... &quot;Professor!&quot;</p>\n<p>He came to his senses and looked up at the strong gravity of the voice. Curious to see what could have possibly produced it.</p>\n<p>&quot;Ah, <a class=\"lore-link\" data-ref=\"S\">Raafar</a>! You&#39;re finally here with me.&quot;</p>\n<p>Evidently it matched the only person standing nearby, ponytailed with a distinct set of glasses, she looked almost the exact opposite of <a class=\"lore-link\" data-ref=\"S\">Raafar</a>.</p>",
           "refs": [
             "S"
           ],
           "factIds": []
         },
         {
-          "html": "<p>He nodded. Though still in his dazy spell, he followed her as they walked the hallways of the university.</p>\n<p>&quot;Good. I&#39;ll give you access to the resources I have at my disposal which will hopefully grant you proper time to make that work.&quot;</p>\n<p>She continued. &quot;Now personally, I want to know how you got started in the first place. But we must first allow you to get this experiment, your &#39;system&#39; as you call it? Up and running properly. I&#39;ve got a meeting coming up with a couple of the other universities and they&#39;re all very excited about the prospects.&quot;</p>\n<p>They neared an auditorium, before going inside she stopped.</p>\n<p>&quot;Oh, and I almost forgot, I&#39;m called <a class=\"lore-link\" data-ref=\"B\">Kyra</a>. So now you know how to refer to me. This thing has got me quite busy, I&#39;ll let you know how that meeting goes. For now, we&#39;ve got a room full of technically inclined students waiting to hear the latest from you. One word of caution though, education has stagnated across the universities and your new system might ruffle some feathers.&quot;</p>\n<p>And just like that she was gone.</p>\n<p><a class=\"lore-link\" data-ref=\"S\">Raafar</a> stood there for a little while. Before heading towards the large door of the auditorium and placing his hand on the handle.</p>",
+          "html": "<p>&quot;I&#39;ve been expecting you!&quot; she said while pointing her finger at him while a big smile struck her face.</p>\n<p>&quot;We&#39;ve got a lot to learn from you,&quot; as she forcefully took his hand and lifted him up with a small grunt. &quot;and not a lot of time to do it.&quot;</p>\n<p>&quot;Now, years, eh&quot; she stopped for a brief moment. And interrupted herself with: &quot;From their perspective of course.&quot;. As she tilted her head in playful frustration.</p>\n<p>Looking at him briefly. Giving a hand gesture to start moving.</p>\n<p>&quot;Like I was saying. 21 years ago I first heard about you. And recently we&#39;ve been busy at getting the other professors at the university up to speed with your work. Of course it might take a long while before they&#39;re there. But in the meantime I&#39;d like to get you started with your program for the students who&#39;ve already come here - thanks to you. Now as I understand it, now that you&#39;ve got something working, you&#39;re planning to massively upscale the number of students that follow your program?&quot;</p>\n<p>He nodded. Though still in his dazy spell, he followed her as they walked the hallways of the university.</p>\n<p>&quot;Good. I&#39;ll give you access to the resources I have at my disposal which will hopefully grant you proper time to make that work.&quot;</p>\n<p>She continued. &quot;Now personally, I want to know how you got started in the first place. But we must first allow you to get this experiment, your &#39;system&#39; as you call it? Up and running properly. I&#39;ve got a meeting coming up with a couple of the other universities and they&#39;re all very excited about the prospects.&quot;</p>\n<p>They neared an auditorium, before going inside she stopped.</p>",
+          "refs": [],
+          "factIds": []
+        },
+        {
+          "html": "<p>&quot;Oh, and I almost forgot, I&#39;m called <a class=\"lore-link\" data-ref=\"B\">Kyra</a>. So now you know how to refer to me. This thing has got me quite busy, I&#39;ll let you know how that meeting goes. For now, we&#39;ve got a room full of technically inclined students waiting to hear the latest from you. One word of caution though, education has stagnated across the universities and your new system might ruffle some feathers.&quot;</p>\n<p>And just like that she was gone.</p>\n<p><a class=\"lore-link\" data-ref=\"S\">Raafar</a> stood there for a little while. Before heading towards the large door of the auditorium and placing his hand on the handle.</p>",
           "refs": [
             "B",
             "S"
