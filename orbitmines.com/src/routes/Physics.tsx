@@ -33,13 +33,6 @@ const Para = ({ children }: { children: React.ReactNode }) =>
   <span style={{ textAlign: 'left', width: '100%' }}>{children}</span>;
 
 /**
- * A note for the author's audit of the compiled gravity section: what changed against the current G,
- * or what is not verified against it. Muted and marked, so it can be found and deleted wholesale.
- */
-const Audit = ({ children }: { children: React.ReactNode }) =>
-  <span className="bp5-text-muted" style={{ textAlign: 'left', width: '100%', fontSize: '0.85em' }}>[audit] {children}</span>;
-
-/**
  * A node's own radius, which is the one length in the model that is not a
  * distance between two things.
  *
@@ -171,7 +164,7 @@ const Physics = () => {
 
   return <Post {...book}>
 
-    <Arc head="2026-10-01. G">
+    <Arc head="2026-12-31. G">
       I should probably preface this by saying that I am not a physicist by training. So my writing will likely not inheret the same culture as you would see in say a typical physics paper. My hope is that these ideas are useful enough to forgive those transgressions.
       <BR/>
       So here goes.
@@ -196,12 +189,12 @@ const Physics = () => {
         (G/1) Annihilation: When two rays meet, they annihilate, leaving a single neutral spatial point behind.
 
         <Row center="xs">
-          <Col xs={12}><Drawn id="rule.annihilation"/></Col>
+          <Col xs={12}><WideFilm id="rule.annihilation"/></Col>
         </Row>
 
         (G/2) Creation: On all axis, a neutral point expands into two points with oppositely pointing rays.
         <Row center="xs">
-          <Col xs={12}><Drawn id="rule.creation"/></Col>
+          <Col xs={12}><WideFilm id="rule.creation"/></Col>
         </Row>
       
         It is important to grasp how we'll be using these rule definitions in our discrete model, because that will make some things explicit about what the model does, and doesn't assume:
@@ -357,23 +350,171 @@ const Physics = () => {
 
           <Eq theory="G" theorem="vacuum.equation"/>
 
-          <span style={{width: '100%', textAlign: 'left'}}>Which reads as: Rays travel in some direction (<V>Δ</V><Sub><Hat>d</Hat></Sub><V>ρ</V><Sub>l</Sub>), those rays refract where annihilated space is the most dense (∇<V>S</V><Sub>l</Sub>) - which sums the effect of all other bodies -. They refract at a rate of (<V>a</V>). If you take all that together, the local vacuum (<F>l.</F><K>balance</K>) can only explain for so much (and settles to 0 far away from mass). The remainder must be the local mass (<F>l.</F><V><Bar>m</Bar></V>).</span>
-          
-          <BR/>
+          <Para>[TODO] Every rule there is a line, and each line reads the same way: <V>ρ</V>(<V>x</V>, <V>d</V>) is how likely the way <V>d</V> out of the place <V>x</V> holds a ray. Nothing in it is chosen by hand. Each line is read off by running its rule in every small neighbourhood it can find itself in, with every draw it can make, and writing down what comes out on average. <span className="bp5-text-muted">(Which is also why it works for any set of rules, not just these: change a rule in the editor and the line changes with it.)</span></Para>
 
-          <Eq theory="G" theorem="vacuum.at"/>
-          <Eq theory="G" theorem="vacuum.following"/>
-          <Eq theory="G" theorem="vacuum.lean"/>
-          <Eq theory="G" theorem="vacuum.record"/>
-          <Eq theory="G" theorem="vacuum.balance"/>
-          <Eq theory="G" theorem="vacuum.settled"/>
+          <Para>[TODO] So, in words. (G/1): a ray survives a tick only if nothing is facing it across its edge, so <V>ρ</V> becomes <V>ρ</V>(1 − <V>ρ̄</V>), <V>ρ̄</V> being the way facing it. (G/c): every ray moves on one step, so what was at <V>x</V> − <V>d</V> is now at <V>x</V>. (G/2): a point lights the rays a step on along a line only if that line is dark where it stands, and both rays it would light are dark too. And the sources just add what they send, and move by what they're pushed.</Para>
 
+          <Para>[TODO] There's one rule in there you haven't seen yet: (G/t) Refraction. A point trades two of its lit ways for two dark ones, as long as the two pairs point the same way on the whole. It's the "refracts on a previously annihilated point" from (G/c), made into its own rule: rays turn, but nothing about how many there are, or where they head on the whole, ever changes.</Para>
+
+          <Head>The vacuum</Head>
+
+          <Para>[TODO] First thing to do with it: leave it alone. Start from a nearly empty space, nothing in it, and let it run. It doesn't run away, nor does it die out. Within a few ticks it settles, at about a fifth of every way lit:</Para>
+
+          <Eq theory="G" theorem="vacuum.occupancy"/>
+
+          <Para>[TODO] <span className="bp5-text-muted">It's worth pointing out that this isn't a vacuum that's kept somewhere. It's made again every tick: rays meet and are gone, points light up again, and it comes out at the same fifth. Running the rays themselves, they agree: .200 against the field's .198. (In two dimensions they don't yet, by about 8%. That's a correlation the field doesn't carry yet, and something I'll come back to.)</span></Para>
+
+          <Para>[TODO] And where it has room, it grows. Start it from a single point on a line and nothing else: the point splits (G/2), its rays go out a step a tick (G/c), and where two meet they fold back into one (G/1). Only the two ends have nothing to meet, so the line grows by a point each way, every tick.</Para>
+
+          <Row center="xs">
+            <Col xs={12}><Film id="space.expansion"/></Col>
+          </Row>
+
+          <Para>[TODO] And there's one thing none of the rules can change: the total heading of all the rays together. Annihilation takes two rays heading opposite ways, creation makes two, refraction trades pairs with the same sum. So whatever heading there is, is carried on at one step a tick:</Para>
+
+          <Eq theory="G" theorem="heading.kept"/>
+
+          <Head>A single body</Head>
+
+          <Para>[TODO] Now put a body in it, sending a few rays every tick. Since the vacuum is remade every tick, a body barely changes how many rays there are around it: only within a few steps of it. Past that, the vacuum is the vacuum again:</Para>
+
+          <Eq theory="G" theorem="count.screened"/>
+
+          <Para>[TODO] But what it sends isn't gone. The heading is kept, so what a body sends goes through every sphere around it, however big, the same. Spread over the sphere, that's a current falling as 1/<V>R</V><Sup>2</Sup>, and twice as much for something twice as bright:</Para>
+
+          <Eq theory="G" theorem="outflow.kept"/>
+
+          <Para>[TODO] <span className="bp5-text-muted">Note that nobody wrote down 1/<V>R</V><Sup>2</Sup> anywhere. What's written down is that no rule changes the heading, and 1/<V>R</V><Sup>2</Sup> is just what one kept current through ever bigger spheres comes to.</span></Para>
+
+          <Head>Two bodies</Head>
+
+          <Para>[TODO] Take two bodies that send nothing. They do still do something to each other: each one changes the vacuum around it a bit, so up close they push apart. But only up close, a few steps further and it's gone:</Para>
+
+          <Eq theory="G" theorem="force.short"/>
+
+          <Para>[TODO] Then let both send. What's left once you take out what each does on its own, is what's only there because both send: their rays meeting. And that pulls them together, by the product of what each sends, over the square of their distance. That's Newton. With two things more, both from the rules: the pull takes time to get there, a step a tick, so a body pulls from where it was when it sent, not where it is now. (A moving body's sendings bunch up ahead of it, which is the Doppler shift, and that's already in it, nothing to add.) And the bracket at the end, which we'll come to with galaxies:</Para>
+
+          <Eq theory="G" theorem="gravity.newton"/>
+
+          <Row center="xs">
+            <Col xs={12} md={9} lg={7}><Film id="gravity.rain"/></Col>
+          </Row>
+          <Row center="xs">
+            <Col xs={12} md={8} lg={6}><Film id="gravity.rest"/></Col>
+            <Col xs={12} md={8} lg={6}><Film id="gravity.pass"/></Col>
+          </Row>
+
+          <Para>[TODO] <span className="bp5-text-muted">Here <V><Bar>m</Bar></V> is the mass from before: what crosses the shells far out, (1 − <V>ρ</V>)<V>κ</V> of the rays a body sends a tick. And <V><Bar>G</Bar></V> comes out of the rules as a number in ticks; what that is in our units depends on what a tick is, which the rules don't say.</span></Para>
+
+          <Para>[TODO] And there's the equivalence principle, for free. What a body pulls with, and what keeps it from being pushed, are both the rays it sends. The share of them that does the pulling, (1 − <V>ρ</V>) and <V>κ</V>, isn't the body's but the vacuum's, so it's the same for every body. A feather and a hammer fall together, not because it was postulated, it was never put in:</Para>
+
+          <Eq theory="G" theorem="gravity.equivalence"/>
+
+          <Para>[TODO] That only holds while they're dim. A bright body's own rays get in the way of the rays coming in from the other, so it pulls less than Newton says the brighter it gets:</Para>
+
+          <Eq theory="G" theorem="gravity.shadowing"/>
+
+          <Row center="xs">
+            <Col xs={12} md={9} lg={7}><Film id="gravity.pull"/></Col>
+          </Row>
+          <Row center="xs">
+            <Col xs={12} md={9} lg={7}><Film id="solar.inner"/></Col>
+          </Row>
+
+          <Para>[TODO] <span className="bp5-text-muted">All of these run on the rules themselves, the films in a cube where the rays and the field agree. The inner solar system is still drawn on the plane, it's too wide for a cube for now.</span></Para>
+        </Section>
+        <Section head="General relativity">
+          <Para>[TODO] Then there's general relativity. It comes from the same place as the mass/velocity tradeoff: a source moves or it emits, every tick (G/S.1). And a body is rays turning, each one still going a step a tick. So whatever part of that step goes into moving somewhere isn't left for standing where it is, and only standing does it send. Its clock, how often it does anything at all, runs slow the faster it goes.</Para>
+
+          <Eq theory="G" theorem="gravity.clock"/>
+
+          <Para>[TODO] Now take a body that falls in from far away. The pull does work on it the whole way in, and it doesn't matter what it's made of, it's the rays it meets that pull it. So every body passes a given distance at the same speed:</Para>
+
+          <Eq theory="G" theorem="gravity.fall"/>
+
+          <Para>[TODO] A body held still there is passed by the falling one at that speed, and nothing tells the two apart but that speed. So the held one is the one that's moving, against what everything there does, and its clock runs slow by exactly that. A ruler held there is long by the same factor. And that's Schwarzschild's metric:</Para>
+
+          <Eq theory="G" theorem="gravity.metric"/>
+
+          <Para>[TODO] Light has no clock of its own, so it reads both: the slow clock and the long ruler. Which is why a ray passing a body is turned twice as much as Newton would say. That's refraction (G/t): a ray turning towards where it's slower.</Para>
+
+          <Eq theory="G" theorem="gravity.deflection"/>
+
+          <Para>[TODO] And at <V>r</V><Sub>s</Sub> the clock stops. Nothing there can stand, so nothing there sends. Light that passes closer than a little over two and a half <V>r</V><Sub>s</Sub> doesn't come back out, which is the shadow a black hole casts.</Para>
+
+          <Eq theory="G" theorem="gravity.horizon"/>
+
+          <Para>[TODO] <span className="bp5-text-muted">Both are general relativity's own numbers, since the metric is Schwarzschild's: so they're held to what general relativity is held to. The tightest test of the metric far from a body has it at γ<Sub>PPN</Sub> = 1 + (2.1 ± 2.3)·10<Sup>−5</Sup> <Ref of={'Bertotti, Iess & Tortora, "A test of general relativity using radio links with the Cassini spacecraft", Nature 425:374'} year="2003" at="https://doi.org/10.1038/nature01997" />, where this says exactly 1. And close to one, the shadow of Sgr A* comes out within <V>δ</V> = −0.08 ± 0.09 of Schwarzschild's <Ref of={'Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric", ApJL 930:L17'} year="2022" at="https://doi.org/10.3847/2041-8213/ac6756" />, where this says 0.</span></Para>
+
+          <Para>[TODO] <span className="bp5-text-muted">What's derived here is the metric. Mercury's perihelion and the Shapiro delay follow from it the way they do in general relativity, but they're not run off the rules yet.</span></Para>
         </Section>
         <Section head="Galaxy rotation curves">
+          <Para>[TODO] So far everything we've done gives us Newton. Something going round a body at a radius needs <V>v</V><Sup>2</Sup> = <V>R</V><V>g</V>, and with a pull falling as 1/<V>R</V><Sup>2</Sup> the speed falls as 1/√<V>R</V> the further out you go. That's what our solar system does. Galaxies don't: their stars keep going round at about the same speed however far out you look. That's the flat rotation curve, and it's usually where dark matter gets added. Let's see what the rules say instead.</Para>
 
-        </Section>
-        <Section head="Further Derivations">
-          <Eq theory="G" theorem="gravity.newton"/>
+          <Head>The boundary of a source</Head>
+
+          <Para>[TODO] Think of what a body is up against. All around it the vacuum is busy: every tick, rays meet and annihilate (G/1), and empty points expand again (G/2). Wherever it can, the vacuum makes room. Except where a body is. At its boundary, the vacuum tries to expand into it, and it can't: the body is in the way.</Para>
+
+          <Para>[TODO] So where does that go? Remember the freedoms we left a source: (G/S.v) whether and how it moves, and (G/S.2) what happens to the rays which pass through its boundary. Up to now we let a source simply be pushed by whatever arrives. But it doesn't have to let go of that push right away. A source isn't a single ray, it's a whole lot of them together, so it can hold on to what it's pushed by for a while. That's not a new rule, it's just one way of filling in a freedom we already had: a source holds what it meets.</Para>
+
+          <Para>[TODO] And it lets what it holds go the only way anything ever goes back to the vacuum: in pairs, since a ray only ever annihilates with one facing it (G/1). Where does it let it go? Right there at its boundary, into the room the vacuum was trying to make there and couldn't. That room is the vacuum's, not the body's, so we don't get to pick how much of it there is. And it pushes back. So a body gets pushed twice: once by what arrives, and once more by letting go of what it held.</Para>
+
+          <Para>[TODO] Now here's the thing. That second push is something it meets too. So it holds that as well, lets that go as well, and gets pushed by it again. Acceleration driving more acceleration. Write the pull down and it shows up inside itself: Newton's pull, times one plus the room at the boundary over the pull itself:</Para>
+
+          <Para>[TODO] <V>g</V> = <V>g</V><Sub>N</Sub> (1 + <V>a</V><Sub>0</Sub> / <V>g</V>)</Para>
+
+          <Para>[TODO] Where a body pulls hard, close to it, the bit of room at its boundary hardly adds anything, and it's just Newton. Where it pulls weakly, far out in a galaxy, that room is most of what there is, and it keeps adding to itself. Work out where that settles, and you get:</Para>
+
+          <Eq theory="G" theorem="rotation.curve"/>
+
+          <Para>[TODO] Which is two things at once. Where what arrives is far above <V>a</V><Sub>0</Sub>, it's just <V>g</V><Sub>N</Sub>: Newton, so the solar system doesn't change. Where it's far below, it's √(<V>g</V><Sub>N</Sub> <V>a</V><Sub>0</Sub>), which falls as 1/<V>R</V> instead of 1/<V>R</V><Sup>2</Sup>. Put that in <V>v</V><Sup>2</Sup> = <V>R</V><V>g</V>, and <V>R</V> drops out: <V>v</V><Sup>4</Sup> = <V>G</V><V>M</V><V>a</V><Sub>0</Sub>. The speed stops falling. A flat rotation curve, and one which only depends on the mass of what's actually there.</Para>
+
+          <Para>[TODO] <span className="bp5-text-muted">If that looks familiar: a pull that goes over from <V>g</V><Sub>N</Sub> to √(<V>g</V><Sub>N</Sub> <V>a</V><Sub>0</Sub>) is <Ref of={'Milgrom, "A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis", ApJ 270:365'} year="1983" at="https://doi.org/10.1086/161130" />'s, and of all the ways of going from one end to the other, this one is the "simple" one <Ref of={'Famaey & Binney, "Modified Newtonian dynamics in the Milky Way", MNRAS 363:603'} year="2005" at="https://doi.org/10.1111/j.1365-2966.2005.09474.x" /> picked by hand. Here it isn't picked: it's what a store emptied in pairs comes to.</span></Para>
+
+          <Head>Where <V>a</V><Sub>0</Sub> comes from</Head>
+
+          <Para>[TODO] Then there's <V>a</V><Sub>0</Sub>, the room the vacuum would have made. That's not something we get to choose either: it's what the settled vacuum does. Of all the creation (G/2) it tries, it blocks most of it itself, rays sitting on points stop them from expanding. A body can only keep from growing what the vacuum would actually have made of itself, that share it doesn't block (1 − <V>A</V>). And it keeps it from growing at the rate the vacuum makes room, before folds take any of it back:</Para>
+
+          <Eq theory="G" theorem="a0.empty"/>
+
+          <Para>[TODO] That's in a world with nothing else in it. Ours has matter in it. And matter does two things here: it sends rays the vacuum makes room from, so the world as a whole grows faster with it; and it changes the vacuum a body meets, so <V>a</V><Sub>0</Sub> changes with it too. So there's two easy readings, both wrong: that <V>a</V><Sub>0</Sub> is the empty world's and only the growth changes, or that <V>a</V><Sub>0</Sub> grows right along with it. Running the vacuum with matter in it, it does neither. <V>a</V><Sub>0</Sub> follows the world's growth, but not all the way:</Para>
+
+          <Eq theory="G" theorem="a0.measured"/>
+
+          <Para>[TODO] <span className="bp5-text-muted">The one thing taken from measurement there is how much matter there is, the Ω<Sub>Λ</Sub>: how much faster our world grows than its vacuum alone would. Everything else is the rules'. Note that this makes <V>a</V><Sub>0</Sub> something dynamic: earlier, with more matter around, <V>a</V><Sub>0</Sub>/<V>c</V><V>H</V> would have been smaller.</span></Para>
+
+          <Head>Against what's measured</Head>
+
+          <Para>[TODO] So let's check it. Take every galaxy SPARC measured, lay each from its own gas, disc and bulge at their own mass-to-light, and run it on that law. Nothing is fitted. Newton is off by 0.26 dex over the 3166 radii they measured; this is off by 0.09:</Para>
+
+          <Para>[TODO] <span className="bp5-text-muted">The galaxies, their curves and their gas, disc and bulge, are SPARC's <Ref of={'Lelli, McGaugh & Schombert, "SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves", AJ 152:157'} year="2016" at="https://doi.org/10.3847/0004-6256/152/6/157" />, the Tully-Fisher galaxies are from <Ref of={'Lelli, McGaugh, Schombert, Desmond & Katz, "The baryonic Tully-Fisher relation for different velocity definitions and implications for galaxy angular momentum", MNRAS 484:3267'} year="2019" at="https://doi.org/10.1093/mnras/stz205" />, and the six discs from ten billion years ago are <Ref of={'Genzel et al., "Strongly baryon-dominated disk galaxies at the peak of galaxy formation ten billion years ago", Nature 543:397'} year="2017" at="https://arxiv.org/abs/1703.04310" />'s.</span></Para>
+
+          <Row center="xs">
+            <Col xs={12}><WideFilm id="galaxy.curves"/></Col>
+          </Row>
+          <Row center="xs">
+            <Col xs={12} md={8} lg={6}><Film id="galaxy.rar"/></Col>
+            <Col xs={12} md={8} lg={6}><Film id="galaxy.simulation"/></Col>
+          </Row>
+
+          <Para>[TODO] A galaxy can be taken as one source with all its mass in a middle, or as its mass scattered over its stars. Both land where galaxies are measured to be, along Tully-Fisher:</Para>
+
+          <Row center="xs">
+            <Col xs={12} md={8} lg={6}><Film id="galaxy.point"/></Col>
+            <Col xs={12} md={8} lg={6}><Film id="galaxy.many"/></Col>
+          </Row>
+
+          <Para>[TODO] And since it's a local thing, every star held by what it meets, it's equal and opposite, and we can run whole galaxies on it. The Milky Way, laid from what's measured of it, goes round flat at about 220 km/s. And Andromeda, at the angle it's measured at, coming at us as measured: under these rules the two are bound. They pass some 35 kpc apart, swing out, and come back together about 2 Gyr later:</Para>
+
+          <Row center="xs">
+            <Col xs={12} md={8} lg={6}><Film id="video.milkyway"/></Col>
+            <Col xs={12} md={8} lg={6}><Film id="video.andromeda"/></Col>
+          </Row>
+          <Row center="xs">
+            <Col xs={12}><WideFilm id="video.collision"/></Col>
+          </Row>
+
+          <Para>[TODO] <span className="bp5-text-muted">All of this runs on the continuous model of the rules. Whether a source holding what it meets falls out the same way on the discrete rays themselves, I'll explore in a later section.</span></Para>
         </Section>
       </Section>
 
@@ -382,422 +523,9 @@ const Physics = () => {
       </Section>
 
       {/*
-        * GRAVITY, COMPILED FROM THE OLD SECTIONS — everything that used to sit between here and the
-        * end of the arc ("Gravity OLD", the XOR/Layer 2/Electromagnetism/Magnetism/QM sections, the
-        * "AI Generated" block and its TODOs) is on the `physics-xor` branch, untouched. What is below
-        * is only the part of it that is about gravity AND still says something about the current G
-        * (../physics, theories/G/G.ray), gathered by topic. The prose is the old prose wherever it is
-        * still true, trimmed where it was not; every <Audit> says what changed or what is unverified.
-        * No old visual survives except the black hole, which is now G's own `gravity.shadow`, and the
-        * expansion, which is now G's own `space.expansion` run from a single point.
+        * The old gravity sections ("Gravity OLD", the XOR/Layer 2/Electromagnetism/Magnetism/QM sections, the
+        * "AI Generated" block and its TODOs) are on the `physics-xor` branch, untouched.
         */}
-      <Section head="Gravity (compiled from the old sections, to audit)">
-
-        <Audit>
-          Everything in this section is old text kept because it is about gravity and still agrees with the current rules in ../physics, or at least is not contradicted by them. The measured numbers the old text quoted (from cubic 26 / fcc 12 runs, <i>REPORT.json</i>) are gone with their widgets; a number that is still here says where it comes from. What was dropped outright: the vacuum occupancy ½ and the rate <V>p</V>, <K><Bar>SHEET</Bar></K>/<K><Bar>BITE</Bar></K>/share and every formula built on them (chance, met(<V>R</V>), <K><Bar>BIAS</Bar></K> = 1/26, <i>G</i> = 0.0623…), the exponential metric <V>A</V> = <V>e</V><Sup>−2<V>u</V></Sup> and everything read off it (the 4.6% shadow, the throat at 1.3591 <V>R</V><Sub>s</Sub>, one sixth of Mercury), <V>a</V><Sub>0</Sub> = <V>cH</V><Sub>0</Sub>/2π, the cubic-26 step in rotation curves, and the identical-particles / share-is-a-coherence material (it needs polarity).
-        </Audit>
-
-        <Head>local variables, and the lattice</Head>
-
-        <Para>
-          Next up we have dimensions, now the trouble with this, is that generally we could have a fraction in this number. So one would only be able to make a judgement on this number locally, or regionally. Instead these following variables will only be judged locally always (the current position). We denote that with a 'l.' in front of the variable. Unless otherwise mentioned the local variable has a default, which is the same variable name without the 'l.'. <span className="bp5-text-muted">(Local variables are also time-aware - as if it's the node's state at some point in time.)</span>
-        </Para>
-
-        <Para>
-          Then a related number to dimension, all possible paths out of a point (the <Reference is="reference" simple inline index={referenceCounter()} reference={{title: "degree", link: "https://en.wikipedia.org/wiki/Degree_(graph_theory)"}}/>).
-        </Para>
-
-        <Audit>
-          The old text fixed <F>l.</F><K><Bar>DEG</Bar></K> = 3<Sup><K><Bar>D</Bar></K></Sup> − 1 = 26 (cubic 26, diagonals included). G.ray now runs on <b>cubic 18</b> — faces and edges of the cube, no corners — and says why: it is the lattice whose <V>a</V><Sub>0</Sub>/<V>cH</V> is the measured one. Nothing in the theorems below fixes <K><Bar>D</Bar></K> or <K><Bar>DEG</Bar></K>; they stay symbols until a lattice is put in.
-        </Audit>
-
-        <Eq theory="G" theorem="gravity.coincidence"/>
-        <Eq theory="G" theorem="lattice.counting"/>
-
-        <Head>movement: a circle out of a cube</Head>
-
-        There's a real assumption to made here at the beginning. Which is how does one from a perspective of discreteness, recover rays propagating in a circle. That's making the assumption you'd want it to propegate in a circle in the first place - whether that's the actual accurate model. Also to consider would be that a large surface of stuff sending out rays could more accurately describe a circle, than say a single point with a local neighbourhood. This is essentially a statement of discrete movement, how should that happen? Where as the aggregate we might see a sphere, a cube, a (curved) diamond-shape. All are these are technically possibilities. We could imagine a world where discretized effects matter here for the spread of those rays.
-
-        <BR/>
-
-        One thing is very clear, we at least need some concept of something analogous to a diagonal. If we just had a perfect lattice as our space. No diagonal would actually cost less movement than just crossing the sides of the triangle.
-
-        <BR/>
-
-        One view would be: There's a propegation direction, but the ray sometimes wanders from diagonal to non-diagonal and back to a diagonal: attempting some forward-preference. This 'wandering' would result in cones in each direction, with relative deadzones on the boundaries of them.
-
-        <BR/>
-
-        But this would have to be some measurable effect, and at least for our solar system, where we can test with a much higher degree of accuracy, this perspective wouldn't sit well unless we choose a particular method for this wandering which would recreate a circle, and we'd have to explain why that number.
-
-        <BR/>
-
-        This was the original idea on which I built the continuous model (Kind of assuming I'd be able to create a circle), but I've since realized a better second option:
-
-        <BR/>
-
-        Namely if we consider vacuum dynamics. In the pure gravity setting (so discounting the magnetism part which we haven't gotten to yet: XOR), we don't have vacuum dynamics other than just expansion of a space. See for instance the following example of how space would expand because of the creation rule if nothing is nearby:
-
-        <Row center="xs">
-          <Col xs={12}><Film id="space.expansion"/></Col>
-        </Row>
-
-        <Audit>
-          This is G's own <i>space.expansion</i> (../physics, <i>G.expansion</i> / <i>Strip.film</i>): one point on a line and nothing else, and every rule of G run on it a tick at a time — it splits (G/2), its rays go out a step a tick (G/c), and where two meet they fold back into one (G/1). The interior hands back what it makes; only the two ends have nothing to meet, so the line grows by one point each way every tick. The old 2D <i>Expanding</i> panel is on <i>physics-xor</i>; a 2D version off the rules is not made yet.
-        </Audit>
-
-
-        <Para>
-          <b>The cube is the shape of the front; the sphere is the shape of the field.</b> A ray moves one cell a tick, so one pulse is at <i>Chebyshev</i> distance <V>t</V> after <V>t</V> ticks — a cube, whose corners stand √3 further out than its faces, and scaling a cube gives a cube. <b>It is not what the shell is doing here.</b> Nothing in this model emits once. Every source emits every tick, and what a force is read off is not a front but the <i>settled</i> field — and settling is what forgets the lattice.
-        </Para>
-
-        <Audit>
-          That "settled field is round" was measured on cubic 26 (a 101³ run: 1/<V>r</V> to 2% past <V>r</V> = 8, ⟨111⟩ inside 5% by <V>r</V> = 10). Not re-run on cubic 18. In the current model it is what <i>vacuum.equation</i> assumes when it writes streaming as Δ<Sub><Hat>d</Hat></Sub> over every heading.
-        </Audit>
-
-        <Head>the vacuum, left to itself</Head>
-
-        <Para>
-          <b>The rule fires in fewer places than it seems to.</b> (G/2) is about a <i>neutral point</i> — one with nothing on it. A point already carrying a ray is not neutral and does not split. That single word is load-bearing: firing everywhere looks like the stronger reading and is not a reading at all, because a split <i>overwrites</i>, so every exit of every cell is rewritten before anything streams and the lattice keeps nothing from one tick to the next.
-        </Para>
-
-        <Para>
-          <b>So run the rule as written and ask what survives.</b> Creation goes as how much of the box is <i>empty</i>, and destruction as how much is not, and the balance is struck between them. <b>How much survives is not a number anybody chose</b>: nothing in the rules offers a coin to toss before a point splits, so there is no rate to set.
-        </Para>
-
-        <Eq theory="G" theorem="vacuum.occupancy"/>
-
-        <Audit>
-          The old text had this at ½, then at a lattice-dependent fraction measured per tiling (0.2553 fcc 12, 0.2136 cubic 18, …). The current answer is the root of <K><Bar>DEG</Bar></K>(1 − <V>ρ</V>) − <V>ρ</V><Sup>2</Sup> = 0, off the rules. The old claims "pure gravity has no vacuum at all" and "a quarter under gravity+magnetism" were polarity comparisons and are on <i>physics-xor</i>.
-        </Audit>
-
-        <Head>and annihilation feeds the expansion, which is the loop the two rules make</Head>
-
-        <Para>
-          <b>It is a loop rather than a tug of war.</b> Read the two rules for what they leave behind rather than for what they destroy:
-        </Para>
-
-        <Rows of={[
-          [<>(G/1) makes NEUTRAL POINTS</>,
-            <>Two rays meet and annihilate, and what is left where they met is a point with
-              nothing on it. <b>Annihilation does not merely remove rays — it manufactures the
-              exact condition (G/2) acts on.</b></>],
-          [<>(G/2) acts on neutral points</>,
-            <>A neutral point expands into two. So the more thoroughly a region has been cleared
-              of rays, <b>the more places there are for space to be made</b>, and the faster it
-              is made there.</>],
-          [<>so the two rules are a feedback, not a balance</>,
-            <>Destruction feeds creation. A region with more cleared points grows faster — which
-              is a coupling neither rule mentions.</>],
-        ]}/>
-
-        <Para>
-          <b>Matter is what stops this.</b> A body emits, tick after tick, and a point with a ray on it is not neutral — so <b>the neighbourhood of matter is a region where (G/2) has fewer places to fire</b>, and empty space is where it has the most. That is the same sentence as the gravity mechanism read from the other end: matter is <i>in the way of</i> the expansion and gravity is the deficit that leaves.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.expansion"/>
-
-        <Para>
-          <b>So the prediction is that voids expand faster than clusters.</b> Not because anything repels, and not because a constant was fitted: because the rule that makes space only fires where there is nothing, and matter is the thing that leaves something. <span className="bp5-text-muted">(Which is a shape and not a number. It needs matter in the box and a run big enough to have a void in it, and it is owed.)</span>
-        </Para>
-
-        <Para>
-          <b>And it puts the growth rate somewhere the model has not had it.</b> In a space that can grow, how fast it grows depends on how much of it is empty, and how much of it is empty depends on how much has been annihilated, so the growth rate is an output of the matter content rather than a constant the universe was handed. <span className="bp5-text-muted">(Whether that coupling has the sign and size cosmology needs is not a question this section can answer, and it should not be read as claiming so.)</span>
-        </Para>
-
-        <Head>why two things fall together</Head>
-
-        <Para>
-          It is precisely this expansion the vacuum is trying to do, which allows for the creation of the circular setup: Vacuum tries to expand, but there's matter in the way. Matter sends out its own rays, thus disturbing the perfect grid expansion. This deficit then spreads out from it, resulting in our gravitational pull.
-        </Para>
-
-        <Para>
-          There is no attraction anywhere in that, and <b>nothing is pushed</b>. What there is instead is <i>less space than there was</i>. Two points became one, so everything behind them got closer together without anything having moved. <b>That is gravity, in one sentence.</b> Not a pull: a piece of bookkeeping, done often enough to notice.
-        </Para>
-
-        <Audit>
-          The old text said the deficit "expands at <K><Bar>c</Bar></K>". Every ray does step at <K><Bar>c</Bar></K>, but what a shortfall does as a crowd is <i>transport.speed</i> — slower where the record is folded. And the old "why two things fall together" section had a body pushed by rain that is <i>missing</i> (a momentum shadow). In G.ray a body is not pushed: /S.v carries it where the folds of its own point lead. The shadowing survives as what a body sends and receives through its skin (<i>gravity.suppression</i>, <i>gravity.absorbing</i>), not as the mechanism of the pull.
-        </Audit>
-
-        <Eq theory="G" theorem="transport.speed"/>
-        <Eq theory="G" theorem="gravity.sign"/>
-
-        <Head>one pulse, spread — which is where the inverse square is</Head>
-
-        <Para>
-          <b>That is the whole of the inverse-square law and there is no distance law in it anywhere.</b> Nobody wrote down 1/<V>r</V><Sup>2</Sup>. What was written down is "a fixed number of rays" and "a shell in three dimensions has so many cells on it", and 1/<V>r</V><Sup>2</Sup> is what those two come to when you divide one by the other. Send the pulse out over a different shape and the exponent changes with nothing else touched — which is why the general form is 1/<V>r</V><Sup><K><Bar>D</Bar></K>−1</Sup> and why it is a statement about <i>dimension</i> rather than about gravity.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.falloff"/>
-
-        <Head>and what does not get through</Head>
-
-        <Para>
-          The same number read the other way answers a question the discrete rules raise immediately: do two waves pass through each other, or not? The answer is <i>sometimes</i>. Close in, nearly everything meets something, so nothing gets through — which is the wall you'd draw by hand. Far out the same shell has spread and is mostly gaps, so nearly everything sails past. <b>The falloff and the transparency are one fact about the geometry, counted once.</b>
-        </Para>
-
-        <Eq theory="G" theorem="force.range"/>
-
-        <Para>
-          And it does its work on a body against itself. A body's own rays annihilate against its own field on the way out, so only a skin ever reaches the outside and <b>a body looks lighter than it is</b>: the aggregate is an <i>area</i> law rather than a volume one, for a body deeper than a mean free path, and a <i>mass</i> law for one shallower.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.suppression"/>
-        <Eq theory="G" theorem="gravity.absorbing"/>
-
-        <Audit>
-          The old SKIN = √2/5 and "<V>R</V>/<V>λ</V> is 10<Sup>−8</Sup> for the Earth and 3·10<Sup>−5</Sup> for the Sun" were cubic-26 numbers; not re-derived. The third screening (a third body on the line, <i>screen</i> in the old <V>S</V><Sub>ab</Sub>) has no counterpart in the current theorems.
-        </Audit>
-
-        <Head>what one meeting buys a path</Head>
-
-        <Para>
-          Go back to (G/1). An annihilation removes one of the two points its rays were on and joins what was behind each onto what was behind the other. The place it happened is left with <b>more space folded into it</b> than its neighbours have. A path arriving there now has more ways of going the way the annihilation went than of going any other way, while every other way out of that point still weighs exactly what it always did.
-        </Para>
-
-        <Para>
-          The lean is <b>linear in the count</b>, with no ceiling in it and nothing about how fast the thing is already going — so what accumulates is the count, and what drifts is a function of the count. <b>That is why gravity is an acceleration and not a speed.</b> Gravity is an acceleration because space remembers.
-        </Para>
-
-        <Eq theory="G" theorem="vacuum.lean"/>
-        <Eq theory="G" theorem="vacuum.record"/>
-
-        <Head>and so, the law</Head>
-
-        <Eq theory="G" theorem="gravity.full"/>
-        <Eq theory="G" theorem="gravity.newton"/>
-
-        <Para>
-          <b>And there is the equivalence principle, for free.</b> Divide through by the body's own mass and it cancels out of the statement entirely. A feather and a hammer fall together, not because anything was postulated, but because a heavier thing brought proportionally more to the meeting <i>and</i> has proportionally more to bend. It was never put in.
-        </Para>
-
-        <Para>
-          <b>Newton, times a bracket</b> — two masses over the square of what separates them in front, which is a count of the places three-dimensional space has at a distance, and everything the model says is in the bracket: two transports, one for each route between the bodies, and the recursion.
-        </Para>
-
-        <Eq theory="G" theorem="transport.screened"/>
-        <Eq theory="G" theorem="transport.exchange"/>
-        <Eq theory="G" theorem="gravity.doppler"/>
-        <Eq theory="G" theorem="gravity.motion"/>
-
-        <Audit>
-          The old law was <V>G</V><V>m</V><Sub>a</Sub><V>m</V><Sub>b</Sub>/<V>R</V><Sup>2</Sup>·(1 + ({HALF}/<V>R</V>) ln((<V>R</V> − {HALF})/{HALF})), with <i>G</i> a product of lattice counts. The log survives in <i>transport.exchange</i> in a different form; the constant in front is not re-derived for cubic 18. The old special-relativity paragraph (a count as a proper velocity, 1/<V>γ</V><Sup>3</Sup> along and 1/<V>γ</V> across) has no current theorem: G caps a body's momentum at its mass in /S.v, which is where it would have to come from.
-        </Audit>
-
-        <Head>the same count read as a size — which is a metric</Head>
-
-        <Para>
-          Everything up to here reads a meeting as a <i>direction</i>: which way the leaning went. But a folded point no longer stands for one point, and <b>a point that stands for more points holds more space</b>. The lean is the first moment of the count. The total is the zeroth. Both are the same annihilations, read twice.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.index"/>
-        <Eq theory="G" theorem="gravity.metric"/>
-        <Eq theory="G" theorem="gravity.einstein"/>
-        <Eq theory="G" theorem="gravity.schwarzschild"/>
-
-        <Para>
-          <V>A</V> is how much slower a clock there runs; <V>B</V> is how many steps a drawn cell holds. They are written closed rather than as a series for a reason worth knowing: the coordinate speed of light is <V>c</V>√(<V>A</V>/<V>B</V>), and a truncated series can come back up through one, which puts the ceiling <i>above</i> light. Closed, <V>A</V>/<V>B</V> is at most one, so light stays the ceiling as a property of the functions and not as a clamp bolted on.
-        </Para>
-
-        <Para>
-          And the coefficient is not free: <V>A</V> and <V>B</V> are the same count, so the metric is γ<Sub>PPN</Sub> = 1 and every first-order test comes out as <Ref of={'Einstein, "Die Grundlage der allgemeinen Relativitätstheorie", Annalen der Physik 354:769'} year="1916" at="https://doi.org/10.1002/andp.19163540702" />'s: light's deflection in full and the <Ref of={'Shapiro, "Fourth Test of General Relativity", Phys. Rev. Lett. 13:789'} year="1964" at="https://doi.org/10.1103/PhysRevLett.13.789" /> delay. It is also the sharpest thing here to be wrong about, since <Ref of={'Bertotti, Iess & Tortora, "A test of general relativity using radio links with the Cassini spacecraft", Nature 425:374'} year="2003" at="https://doi.org/10.1038/nature01997" /> has γ<Sub>PPN</Sub> = 1 + (2.1 ± 2.3)·10<Sup>−5</Sup>.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.bending"/>
-        <Eq theory="G" theorem="gravity.deflection"/>
-
-        <Audit>
-          Two things to settle before this subsection is kept. (1) <i>gravity.deflection</i>'s own prose in ../physics (Inferences.ray, <i>schwarzschild</i>) still says the model gives <b>Newton's</b> deflection, "short by exactly two", while <i>metric_of</i>, <i>relativity</i> and <i>gravity.schwarzschild</i> say the two was a root mistaken for a coefficient and is now derived; <i>gravity.coupling</i> and <i>gravity.field</i> also still say "half the coupling". Those texts disagree with each other. (2) The old metric was exponential, <V>e</V><Sup>∓2<V>u</V></Sup>, which is 1 − 2<V>u</V> + 2<V>u</V><Sup>2</Sup> in <V>A</V> — β<Sub>PPN</Sub> = 1. The current (1 − Φ)<Sup>2</Sup> is 1 − 2Φ + Φ<Sup>2</Sup>, which is <b>β<Sub>PPN</Sub> = ½</b>. Planets do not follow the metric here (/S.v moves a body by the force law), so this does not by itself move Mercury — but the old "every first-post-Newtonian test is identical" and "the perihelion in full" no longer follow from the metric, and whatever the model says about Mercury now has to come from <i>gravity.full</i>.
-        </Audit>
-
-        <Head>what a black hole is here</Head>
-
-        <Para>
-          The metric's second-order term is where the two theories actually part, and the only place light samples it is close to a photon sphere. So the shadow is traced rather than drawn — rays aimed past a body turn where <V>r</V>√(<V>B</V>/<V>A</V>) = <V>b</V>, and one aimed inside the least value that takes never turns and is kept.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.shadow"/>
-
-        <Drawn id="gravity.shadow"/>
-
-        <Para>
-          The same mass, the same camera — general relativity left of the seam, this model right. The bright ring is where rays pile up; the dashed arcs are the two critical impact parameters, and the step at the seam is the difference the metric gives. <b>At the same <V><Bar>m</Bar></V> the shadow is 27/4 against 3√3, which is 29.9% wider</b> — six times the 4.63% the old exponential metric gave.
-        </Para>
-
-        <Para>
-          And the geometry around it is not Schwarzschild's either. <V>A</V> = (1 − <V><Bar>m</Bar></V>/<V>r</V>)<Sup>2</Sup> reaches nought at <V>r</V> = <V><Bar>m</Bar></V>, but in these isotropic coordinates the area there is infinite: the areal radius <V>r</V>·<V>N</V> = <V>r</V><Sup>2</Sup>/(<V>r</V> − <V><Bar>m</Bar></V>) has a <b>throat</b> at <V>r</V> = 2<V><Bar>m</Bar></V>, an area of radius 4<V><Bar>m</Bar></V> = 2<V>R</V><Sub>s</Sub>, and inside it the area grows again without bound — a narrow neck opening into something vast, as the old exponential metric also had, at a different size. The photon sphere sits outside the neck, at <V>r</V> = 3<V><Bar>m</Bar></V> (areal 2.25 <V>R</V><Sub>s</Sub>, against general relativity's 1.5).
-        </Para>
-
-        <Eq theory="G" theorem="gravity.horizon"/>
-
-        <Para>
-          <span className="bp5-text-muted">(That is a second, different horizon, and it is worth keeping apart from the metric's. <i>gravity.horizon</i> is where the shortfall per site reaches the ceiling a point has — its <K><Bar>DEG</Bar></K> ways out — so a mass goes as the <i>area</i> of it. Whether the ceiling is reached outside or inside the throat is not derived.)</span>
-        </Para>
-
-        <Head>and why that is harder to see than the number says</Head>
-
-        <Para>
-          <b>Measure the mass from orbits and the shadow from imaging, and this predicts a constant mismatch between them.</b> That is exactly the quantity the Event Horizon Telescope publishes — <V>δ</V> = <V>θ</V><Sub>measured</Sub>/<V>θ</V><Sub>Schwarzschild</Sub> − 1, with the Schwarzschild figure built from a mass measured some other way. Sgr A* is the object that test was written for — its mass comes from resolved stellar orbits, so the mass and the shadow really are independent measurements — and it gives <V>δ</V> = −0.08 ± 0.09 against the VLTI calibration and −0.04 ± 0.09 against Keck; M87* gives −0.01 ± 0.17, looser because its stellar-dynamical and gas-dynamical masses differ by nearly a factor of two <Ref of={'Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric", ApJL 930:L17'} year="2022" at="https://doi.org/10.3847/2041-8213/ac6756" />.
-        </Para>
-
-        <Para>
-          <b>With the old 4.63% none of that could separate anything</b>, and the reasons are still the reasons a shadow is a hard test:
-        </Para>
-
-        <Rows of={[
-          [<>the error bar</>,
-            <>0.09 on Sgr A* and 0.17 on M87*, twice and four times the old effect.</>],
-          [<>the spin</>,
-            <>General relativity's own <V>δ</V> is not a point: Kerr runs from about −0.08 at high spin
-              to 0 at none, so general relativity predicts a range and the range is a property of the
-              object. This model has no rotating solution, so it has no range of its own to put
-              against it. <b>A shadow against an orbital mass needs a spin from somewhere else</b>, or
-              an object known to be turning slowly — a two-measurement test rather than a
-              one-measurement one.</>],
-          [<>the ring is not the shadow</>,
-            <>The telescope images a bright ring of emission and converts it with a factor <V>α</V>
-              calibrated by ray-tracing plasma <i>in Kerr</i> — the dominant error in the whole
-              measurement. Converting a ring into a shadow with a general-relativistic calibration and
-              then asking whether the shadow is general relativity's is circular at exactly the
-              precision a few per cent lives at. Traced in both geometries from one plasma, the old
-              4.63% came out 3.8% truncated at each geometry's own innermost stable orbit, and
-              anywhere from 1.0% to 6.2% depending on where "the same plasma" is anchored — a spread
-              wider than the effect. That is a plasma question, not a metric one.</>],
-          [<>the weak field says nothing</>,
-            <>The two metrics agree at first order, so deflection by the Sun, Shapiro delay, Cassini's
-              γ and the gravitational redshift cannot tell them apart at any precision. The difference
-              is second order and it lives within a few <V><Bar>m</Bar></V> of a black hole and nowhere
-              else.</>],
-        ]}/>
-
-        <Para>
-          <b>At 29.9% the first two stop hiding it.</b> Taken at face value the current metric sits about four standard deviations from Sgr A*'s <V>δ</V> on either mass calibration, well outside Kerr's whole spin range, and nearly two from M87*. So the honest position has flipped: it is no longer "a small effect under the error bars", it is <b>a large effect the existing images lean against</b>, and what keeps it from being a refutation is only the third row and the three things this model has not said yet:
-        </Para>
-
-        <Rows of={[
-          [<>what is dark</>,
-            <>A ray inside the critical parameter is not stopped by a horizon here — it goes through the
-              throat into the region where the area grows again. Whether that region is dark depends on
-              what matter does to rays that reach it, and that is (G/S.2), which G.ray still leaves as a
-              TODO. The shadow drawn above assumes it is dark.</>],
-          [<>which reading of <V>B</V></>,
-            <>The theorem says a place standing for <V>N</V> points spans <V>N</V> "whichever way a ruler
-              is laid", which is the isotropic reading used above. Read <V>B</V> as the radial part alone,
-              with <V>r</V> the areal radius, and the same (1 − <V><Bar>m</Bar></V>/<V>r</V>)<Sup>2</Sup> is
-              the extremal Reissner–Nordström metric, with a shadow of 4<V><Bar>m</Bar></V> — 23% <i>smaller</i>
-              than general relativity's. The sign of the prediction depends on a sentence the prover has not
-              had to commit to.</>],
-          [<>which mass</>,
-            <>An orbital mass is read through the force law (<i>gravity.full</i>), the shadow through the
-              metric, and here those are two derivations. <i>gravity.coupling</i> makes them agree far from a
-              body; whether the transports and the recursion leave them the same mass at the distance S2 or
-              M87's stars orbit at is what δ is really measuring.</>],
-        ]}/>
-
-        <Audit>
-          The old text had the 4.63% and all of the EHT comparison drawn from <i>REPORT.json</i> (<i>metric/shadow-against-eht</i>, <i>metric/ring-as-imaged</i>); the ring trace was never redone for the (1 − Φ)<Sup>2</Sup> metric, so the 1.0–6.2% anchoring spread above is the old metric's and says only that the spread is large, not how large it is now. The EHT numbers are from EHT 2022 VI (Sgr A*) and 2019 VI (M87*). Also dropped: the neutron star at "two thirds of its mass", the echoes argument (<V>e</V><Sup>(9·10³⁷)</Sup> delays), and the density-vs-boost "two routes to a dark object", all of which were read off the exponential metric.
-        </Audit>
-
-        <Head>how far it reaches</Head>
-
-        <Para>
-          Every source in the universe is putting rays everywhere, so any place at all holds a thin fog of everyone else's. Add up what a shell of the universe at <V>r</V> contributes and you get a surprise that is older than this model: the shell's mass grows as <V>r</V><Sup>2</Sup> and what it puts on you falls as 1/<V>r</V><Sup>2</Sup>, so <b>every shell counts the same</b>. That is <Ref of={'Olbers, "Über die Durchsichtigkeit des Weltraums", Astronomisches Jahrbuch für das Jahr 1826'} year="1823" at="https://articles.adsabs.harvard.edu/pdf/1826AJ......1..110O" />' paradox in a new costume, and the sum does not converge.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.reach"/>
-
-        <Audit>
-          The old text went on to make it converge by self-screening (the fog attenuating what crosses it, <V>λ</V> = 1/√(<K><Bar>BITE</Bar></K>·share·<K><Bar>SHEET</Bar></K>·<V>ρ</V>), a Yukawa pull with <V>λ</V>/<V>R</V><Sub>h</Sub> = 0.361/√Ω) and then retracted the number as unfalsifiable. The current <i>gravity.reach</i> answer is still ∞: the screening that would close it is not in the current derivation.
-        </Audit>
-
-        <Head>where space is made — the frontier, and a Hubble law</Head>
-
-        <Para>
-          The rules fix a cosmology whether or not one was wanted, because (G/2) makes space and meetings unmake it and the net is what escapes. Put the creation where it actually survives: a point on the <b>frontier</b> has nothing on one side, so a ray sent outward meets nothing ever and never gives its point back — and that point is new space. A ray sent inward meets the bulk and annihilates. The interior hands back what it makes — which is exactly what the one-point expansion above does.
-        </Para>
-
-        <Para>
-          Then a Hubble law by pure kinematics, with no metric expansion in it anywhere. Matter that left the origin at <V>t</V> = 0 and free-streams sits at <V>x</V> = <V>vt</V>, so any two of them separate at <V>r</V>/<V>t</V> and <b>every</b> observer inside sees the same thing.
-        </Para>
-
-        <Eq note="no metric expansion, no stretched wavelengths, no tired light — ordinary Doppler">
-          <V>v</V> = <V>H r</V>
-          <span style={{ padding: '0 1.2em', color: FAINT }}>with</span>
-          <V>H</V> = 1/<V>t</V>
-          <span style={{ padding: '0 1.4em' }} />
-          <V>t</V><Sub>0</Sub> = 1/<V>H</V><Sub>0</Sub>
-        </Eq>
-
-        <Eq theory="G" theorem="space.recession"/>
-
-        <Para>
-          The age is then <i>forced</i> rather than fitted: 14.51 Gyr at <V>H</V><Sub>0</Sub> = 67.4 and 13.39 Gyr at 73.0, against a measured 13.80 ± 0.02. <b>The Hubble tension brackets it</b> — the <Ref of={'Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", A&A 641:A6'} year="2020" at="https://doi.org/10.1051/0004-6361/201833910" /> value on one side and <Ref of={'Riess et al., "A Comprehensive Measurement of the Local Value of the Hubble Constant", ApJL 934:L7'} year="2022" at="https://doi.org/10.3847/2041-8213/ac5c5b" />'s on the other.
-        </Para>
-
-        <Para>
-          <b>And then it fails the supernovae, which is the honest end of this part.</b> A coasting universe is <V>q</V><Sub>0</Sub> = 0 exactly, with no <V>Ω</V>, no <V>Λ</V> and no freedom anywhere; the measured value is −0.55 ± 0.05, and the residual against ΛCDM is monotonic — nearby too bright, distant too faint — which is precisely the shape <Ref of={'Riess et al., "Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant", AJ 116:1009'} year="1998" at="https://doi.org/10.1086/300499" /> and <Ref of={'Perlmutter et al., "Measurements of Ω and Λ from 42 High-Redshift Supernovae", ApJ 517:565'} year="1999" at="https://doi.org/10.1086/307221" /> found and named acceleration. And the microwave background is a blackbody to a part in 10<Sup>5</Sup> <Ref of={'Fixsen et al., "The Cosmic Microwave Background Spectrum from the Full COBE FIRAS Data Set", ApJ 473:576'} year="1996" at="https://doi.org/10.1086/178173" />, which nothing here produces.
-        </Para>
-
-        <Audit>
-          Unverified against the current rules: that <i>space.recession</i> is the free-streaming Hubble law above rather than a metric expansion, and that the vacuum really makes no net space in the bulk once a body is in it (the one-point film shows it for an empty line only). The old "no forward channel, so the lattice can dim light but not redden it" argument used the old two-outcome meeting (annihilate or reverse); G's /c is now relative movement across folds, so it has to be re-argued.
-        </Audit>
-
-        <Head>galaxies: the law, and where the scale comes from</Head>
-
-        <Para>
-          <b>The law is closed off the rules by machine</b> — nothing in it is written down anywhere as a formula — and <b>the data is fetched from the people who measured it</b>, parsed by the format descriptions their own files carry. What is left when both are taken away is the part worth arguing about.
-        </Para>
-
-        <Eq theory="G" theorem="rotation.curve"/>
-        <Eq theory="G" theorem="rotation.keplerian"/>
-        <Eq theory="G" theorem="rotation.flat"/>
-
-        <Para>
-          <b>Why <V>g</V> appears on both sides.</b> Creation fires only where nothing is going on, and lights every exit — so a point fires, fills, drains and fires: the vacuum pulses with period two. A source either moves or emits, never both. So there are two pulses, and moving shifts the phase between them: an emission <V>r</V> cells out arrives <V>r</V> ticks later, and whether it lands while the vacuum there is lit — and is doused by the meeting rule — is a <i>parity</i>. Each move flips it, and the flip runs opposite ways fore and aft. <b>At constant speed those cancel exactly. Under acceleration they do not</b>, because the rate of flipping keeps changing — and what the body accelerates at is <V>g</V> itself.
-        </Para>
-
-        <Para>
-          The two ends follow with no crossover put in anywhere. <b>Strong field</b>: the root returns <V>g</V><Sub>N</Sub> exactly — Newton. <b>Weak field</b>: √(<V>g</V><Sub>N</Sub><V>a</V><Sub>0</Sub>), the geometric mean of what arrives and the rate space is made. Since <V>g</V><Sub>N</Sub> carries the mass linearly, <V>g</V> carries its <b>square root</b> — which is the one thing a two-body force law may not do, and the one thing the measured relation wants. It lives in the transport, not in the source. <b>That is the "simple" interpolation function</b> — the one <Ref of={'Famaey & Binney, "Modified Newtonian dynamics in the Milky Way", MNRAS 363:603'} year="2005" at="https://doi.org/10.1111/j.1365-2966.2005.09474.x" /> pick by hand out of a family for <Ref of={'Milgrom, "A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis", ApJ 270:365'} year="1983" at="https://doi.org/10.1086/161130" />'s theory — derived rather than chosen.
-        </Para>
-
-        <Para>
-          <b>And the scale is reached twice, from two different rules.</b> Read off the space line, <V>a</V><Sub>0</Sub> is the waiting term: a ray that tries to step and finds nowhere to go grows the world by one point instead. Read off the meeting rule, 1/<V>λ</V> is how far a ray gets before it is met. <b>The same number by two routes that were not made to agree</b>, and it is the only scale in the theory that is not a count of the tiling.
-        </Para>
-
-        <Head>what arrives, and its two channels</Head>
-
-        <Para>
-          <V>g</V><Sub>N</Sub> is not put in either. It is a sum of exactly two things and the derivation names them: <b>the vacuum's channel</b> — what a body <i>prevents</i>, since Creation fires only at a point where nothing is going on and a body sitting there stops that firing — and <b>the meetings' channel</b>, the two bodies' own radiation meeting, which is the term carrying both masses. The expansion is <i>not</i> a third: a missing making is read as room that never appeared where nothing is in the way, and as something arriving where there is, and counting both would count one shortfall twice.
-        </Para>
-
-        <Eq theory="G" theorem="gravity.arrivals"/>
-
-        <Head>one skin law, two galaxies</Head>
-
-        <Para>
-          What a body sends out is a face and what gets through it, and <b>that factor is not linear in the mass</b>: its two limits are the two things a galaxy can be. Gathered, the answer depends on the <i>face</i> and not the mass at all. Scattered, it depends on the <i>mass</i> and not the face. Both fall out of the same expression by taking a limit; neither is written down. <b>Arrivals add; the law applies once</b> — so how finely the mass is cut cannot change the answer.
-        </Para>
-
-        <Eq theory="G" theorem="galaxy.point"/>
-        <Eq theory="G" theorem="galaxy.many"/>
-
-        <Para>
-          <b>The baryonic Tully–Fisher relation</b> is a different measurement of a different thing, and the model's prediction for it is a single number with nothing adjustable: deep in the transport regime <V>g</V> → √(<V>g</V><Sub>N</Sub><V>a</V><Sub>0</Sub>), so <V>V</V><Sup>4</Sup> ∝ <V>M</V><Sub>b</Sub><V>a</V><Sub>0</Sub> and <b>the slope is exactly 4</b>. And the normalisation is a ceiling rather than a value: <V>V</V><Sub>f</Sub> is measured where the telescope ran out of gas, not at infinity, and the law sits above its own asymptote everywhere, so every galaxy must fall <i>under</i> that line.
-        </Para>
-
-        <Para>
-          <b>A single curve on these axes is a lie of omission</b>: it is the law at <i>one</i> configuration. A galaxy has a mass, a face, a rotation and a surface brightness, and none of them is known in advance. So the region drawn behind the data (<i>galaxy.point</i>, <i>galaxy.many</i> in ../physics) is the law <b>integrated over the whole configuration space</b>, pushed forward onto the observable plane. And a freedom that turns out to be necessary nowhere is a freedom the picture did not need: rotation alone is needed by none of the cells, so the (1 − <V>β</V>) on the line is real and it is not what makes a galaxy possible.
-        </Para>
-
-        <Audit>
-          Numbers the old text quoted and that are not re-checked against the current law: 95.0% of SPARC covered, 130 of 136 misses <i>under</i> the region ("the floor, which is a genuine problem"), 0.1330 dex rms against 0.1328 for McGaugh's fit, BTFR slope 3.735 against 4 with the normalisation 0.112 dex under the ceiling, five of Genzel's six high-redshift discs inside. The old "what is still owed" paragraph (a factor of seven between <V>a</V><Sub>0</Sub> and <V>cH</V><Sub>0</Sub>, DEG = 26 put in by hand) is answered, or claimed to be, by <i>gravity.coincidence</i> choosing cubic 18. The old high-redshift argument (a clock-reading <V>a</V><Sub>0</Sub> ∝ 1/<V>t</V> refuted by <V>z</V> = 0.85–2.24 discs) depends on whether the current <V>a</V><Sub>0</Sub> tracks <V>H</V>(<V>z</V>), which is not derived. Clusters: the old model gave 3.94× baryons against the 6.0× needed, short by 1.53×, and being MOND-like the current law inherits that problem; not re-computed.
-        </Audit>
-
-        <Para>
-          <b>Where the numbers come from.</b> Every borrowed number arrives by machine from the address its authors publish it at: SPARC's galaxy sample and Newtonian mass models <Ref of={'Lelli, McGaugh & Schombert, "SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves", AJ 152:157'} year="2016" at="https://doi.org/10.3847/0004-6256/152/6/157" />, the Tully–Fisher sample <Ref of={'Lelli, McGaugh, Schombert, Desmond & Katz, "The baryonic Tully-Fisher relation for different velocity definitions and implications for galaxy angular momentum", MNRAS 484:3267'} year="2019" at="https://doi.org/10.1093/mnras/stz205" />, and Genzel's table out of the authors' own preprint <Ref of={'Genzel et al., "Strongly baryon-dominated disk galaxies at the peak of galaxy formation ten billion years ago", Nature 543:397'} year="2017" at="https://arxiv.org/abs/1703.04310" />. <b>SPARC's galaxy sample declares byte offsets that are wrong</b> — it says the galaxy name occupies bytes 1–11 and then writes a twelve-wide field — so the fetch checks itself: the baryonic mass built here is compared against the mass the authors publish for the same galaxy in a different paper, and the cut against the sample they list. Both are hard failures.
-        </Para>
-
-      </Section>
     </Arc>
     <Arc head={<span className="bp5-text-disabled">202X-XX-XX. G^XOR</span>}>
       <Section head={<span className="bp5-text-disabled">G^XOR: Gravity + Magnetism</span>}></Section>

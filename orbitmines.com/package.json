@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@orbitmines/physics": "^0.0.1-test.2",
+    "@orbitmines/physics": "^0.0.1-test.4",
     "@react-pdf/renderer": "^4.3.2",
     "@react-three/drei": "^10.0.0",
     "@react-three/fiber": "^9.0.0",
@@ -34,6 +34,7 @@
   },
   "scripts": {
     "dev": "node scripts/sync-physics.mjs --watch -- next dev",
+    "prestart": "npm run sync:physics && SERVER_BUILD=1 next build",
     "start": "next start",
     "build": "next build",
     "lint": "next lint",
