@@ -1,9 +1,9 @@
-const isProd = process.env.NODE_ENV === 'production';
+const { PHASE_PRODUCTION_BUILD } = require('next/constants');
+
 const BP_LOCAL = './src/lib/blueprintjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  ...(isProd ? { output: 'export', distDir: 'build' } : {}),
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   reactStrictMode: false,
   images: { unoptimized: true, disableStaticImages: true },
@@ -40,4 +40,9 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+// `npm run build` writes the static export to `build/`. `next start` can't serve an export,
+// nor the `.next` an export leaves behind (it re-renders pages per request instead of using
+// the prerendered ones), so `npm start` makes a regular build first, with SERVER_BUILD set.
+module.exports = (phase) => phase === PHASE_PRODUCTION_BUILD && !process.env.SERVER_BUILD
+  ? { ...nextConfig, output: 'export', distDir: 'build' }
+  : nextConfig;
