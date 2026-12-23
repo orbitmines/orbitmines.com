@@ -45,8 +45,11 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const physics = resolve(here, "../../../physics");
-const from = join(physics, "languages", "physics.ts");
-const visuals = join(physics, "visuals");
+/* the physics editor's package (../physics.orbitmines.com, `npm run gen` there) when it has the article's part in it; else the
+   old setup's. PHYSICS_FROM names another package folder. */
+const editor = resolve(here, "../../../physics.orbitmines.com/languages/physics.ts");
+const from = process.env.PHYSICS_FROM ? resolve(process.env.PHYSICS_FROM) : existsSync(join(editor, "theorems.ts")) ? editor : join(physics, "languages", "physics.ts");
+const visuals = existsSync(join(from, "visuals")) ? join(from, "visuals") : join(physics, "visuals");
 const to = resolve(here, "../node_modules/@orbitmines/physics");
 const toVisuals = resolve(here, "../public/visuals");
 
