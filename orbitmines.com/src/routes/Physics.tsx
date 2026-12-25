@@ -358,7 +358,7 @@ const Physics = () => {
 
           <Head>The vacuum</Head>
 
-          <Para>[TODO] First thing to do with it: leave it alone. Start from a nearly empty space, nothing in it, and let it run. It doesn't run away, nor does it die out. Within a few ticks it settles, at about a fifth of every way lit:</Para>
+          <Para>[TODO] First thing to do with it: leave it alone. Start from a nearly empty space, nothing in it, and let it run. It doesn't run away, nor does it die out. Within a few ticks it settles, at a share of every way lit that depends only on how many ways a point has: about a fifth at the 24 ways used here, .43 at 6, .31 at 12:</Para>
 
           <Eq theory="G" theorem="vacuum.occupancy"/>
 
@@ -384,7 +384,7 @@ const Physics = () => {
 
           <Eq theory="G" theorem="outflow.kept"/>
 
-          <Para>[TODO] <span className="bp5-text-muted">Note that nobody wrote down 1/<V>R</V><Sup>2</Sup> anywhere. What's written down is that no rule changes the heading, and 1/<V>R</V><Sup>2</Sup> is just what one kept current through ever bigger spheres comes to.</span></Para>
+          <Para>[TODO] <span className="bp5-text-muted">Note that nobody wrote down 1/<V>R</V><Sup>2</Sup> anywhere. What's written down is that no rule changes the heading, and 1/<V>R</V><Sup>2</Sup> is just what one kept current through ever bigger spheres comes to. What is kept is the sum of the rays' steps (their momentum), and it reaches a body as a pull alike every way only where the ways' fourth moment is alike every way (Σx⁴ = 3Σx²y², which the 24 ways used here have). Where it isn't, the same rules give a pull that depends on direction and falls off differently (700× weaker along a diagonal than an axis on the six face ways).</span></Para>
 
           <Head>Two bodies</Head>
 
@@ -392,7 +392,7 @@ const Physics = () => {
 
           <Eq theory="G" theorem="force.short"/>
 
-          <Para>[TODO] Then let both send. What's left once you take out what each does on its own, is what's only there because both send: their rays meeting. And that pulls them together, by the product of what each sends, over the square of their distance. That's Newton. With two things more, both from the rules: the pull takes time to get there, a step a tick, so a body pulls from where it was when it sent, not where it is now. (A moving body's sendings bunch up ahead of it, which is the Doppler shift, and that's already in it, nothing to add.) And the bracket at the end, which we'll come to with galaxies:</Para>
+          <Para>[TODO] Then let both send. What's left once you take out what each does on its own, is what's only there because both send: their rays meeting. And that pulls them together, by the product of what each sends, over the square of their distance, while both are dim: the dimmer body is pulled harder than the brighter by about 2.4 times their difference in brightness, and a body sending nothing is pushed away. That's Newton, in the dim limit. With two things more, both from the rules: the pull takes time to get there, a step a tick, so a body pulls from where it was when it sent, not where it is now. And the bracket at the end, which we'll come to with galaxies:</Para>
 
           <Eq theory="G" theorem="gravity.newton"/>
 
@@ -406,11 +406,11 @@ const Physics = () => {
 
           <Para>[TODO] <span className="bp5-text-muted">Here <V><Bar>m</Bar></V> is the mass from before: what crosses the shells far out, (1 − <V>ρ</V>)<V>κ</V> of the rays a body sends a tick. And <V><Bar>G</Bar></V> comes out of the rules as a number in ticks; what that is in our units depends on what a tick is, which the rules don't say.</span></Para>
 
-          <Para>[TODO] And there's the equivalence principle, for free. What a body pulls with, and what keeps it from being pushed, are both the rays it sends. The share of them that does the pulling, (1 − <V>ρ</V>) and <V>κ</V>, isn't the body's but the vacuum's, so it's the same for every body. A feather and a hammer fall together, not because it was postulated, it was never put in:</Para>
+          <Para>[TODO] And there's the equivalence principle, for dim bodies. What a body pulls with, and what keeps it from being pushed, are both the rays it sends. The share of them that does the pulling, (1 − <V>ρ</V>) and <V>κ</V>, is the vacuum's as long as the body is dim, so it's the same for every dim body, and a feather and a hammer fall together to a few percent; what is left is that the source's outflow also pushes on a body's points, which sending nothing still have (about 0.004/b of the fall). Not for a bright one: its own rays keep creation from lighting the lines round it, and at brightness 0.4 it pulls with 1.34 times what it resists with (and a body of many points moves it ±20% more at brightness 0.1 to 1). So the rules as written give the equivalence principle only up to brightness 0.02:</Para>
 
           <Eq theory="G" theorem="gravity.equivalence"/>
 
-          <Para>[TODO] That only holds while they're dim. A bright body's own rays get in the way of the rays coming in from the other, so it pulls less than Newton says the brighter it gets:</Para>
+          <Para>[TODO] And a bright body's own rays get in the way of the rays coming in from the other, so it pulls less than Newton says the brighter it gets:</Para>
 
           <Eq theory="G" theorem="gravity.shadowing"/>
 
@@ -421,7 +421,7 @@ const Physics = () => {
             <Col xs={12} md={9} lg={7}><Film id="solar.inner"/></Col>
           </Row>
 
-          <Para>[TODO] <span className="bp5-text-muted">All of these run on the rules themselves, the films in a cube where the rays and the field agree. The inner solar system is still drawn on the plane, it's too wide for a cube for now.</span></Para>
+          <Para>[TODO] <span className="bp5-text-muted">These films are not yet the current rules. gravity.rain, gravity.rest, gravity.pass, gravity.pull, gravity.shadow and solar.inner are the old setup's, kept as they were made on 12-23 (0326f378); run on the rules of 0e7395ee, the two bodies in gravity.pull moved with the open box's walls, not with each other, and Mercury in solar.inner went round nothing. No run of the current rules yet puts one body round another.</span></Para>
         </Section>
         <Section head="General relativity">
           <Para>[TODO] Then there's general relativity. It comes from the same place as the mass/velocity tradeoff: a source moves or it emits, every tick (G/S.1). And a body is rays turning, each one still going a step a tick. So whatever part of that step goes into moving somewhere isn't left for standing where it is, and only standing does it send. Its clock, how often it does anything at all, runs slow the faster it goes.</Para>
@@ -432,11 +432,11 @@ const Physics = () => {
 
           <Eq theory="G" theorem="gravity.fall"/>
 
-          <Para>[TODO] A body held still there is passed by the falling one at that speed, and nothing tells the two apart but that speed. So the held one is the one that's moving, against what everything there does, and its clock runs slow by exactly that. A ruler held there is long by the same factor. And that's Schwarzschild's metric:</Para>
+          <Para>[TODO] A body held still there is passed by the falling one at that speed, and nothing tells the two apart but that speed. So the held one is the one that's moving, against what everything there does, and its clock runs slow by exactly that. A ruler held there is long by the same factor. That would be Schwarzschild's metric, if a held clock and a held ruler read it; the rules themselves give the ruler the clock's factor, not its inverse, so this is not yet derived:</Para>
 
           <Eq theory="G" theorem="gravity.metric"/>
 
-          <Para>[TODO] Light has no clock of its own, so it reads both: the slow clock and the long ruler. Which is why a ray passing a body is turned twice as much as Newton would say. That's refraction (G/t): a ray turning towards where it's slower.</Para>
+          <Para>[TODO] Light has no clock of its own, so it reads both: the slow clock and the long ruler. Which would turn a ray passing a body twice as much as Newton would say. On the rules as they stand, refraction (G/t) turns light slightly away from a body, and a pulse spreads rather than goes; the bending is not derived.</Para>
 
           <Eq theory="G" theorem="gravity.deflection"/>
 
@@ -444,7 +444,7 @@ const Physics = () => {
 
           <Eq theory="G" theorem="gravity.horizon"/>
 
-          <Para>[TODO] <span className="bp5-text-muted">Both are general relativity's own numbers, since the metric is Schwarzschild's: so they're held to what general relativity is held to. The tightest test of the metric far from a body has it at γ<Sub>PPN</Sub> = 1 + (2.1 ± 2.3)·10<Sup>−5</Sup> <Ref of={'Bertotti, Iess & Tortora, "A test of general relativity using radio links with the Cassini spacecraft", Nature 425:374'} year="2003" at="https://doi.org/10.1038/nature01997" />, where this says exactly 1. And close to one, the shadow of Sgr A* comes out within <V>δ</V> = −0.08 ± 0.09 of Schwarzschild's <Ref of={'Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric", ApJL 930:L17'} year="2022" at="https://doi.org/10.3847/2041-8213/ac6756" />, where this says 0.</span></Para>
+          <Para>[TODO] <span className="bp5-text-muted">Both are general relativity's own numbers, since the metric is Schwarzschild's: so they're held to what general relativity is held to. The tightest test of the metric far from a body has it at γ<Sub>PPN</Sub> = 1 + (2.1 ± 2.3)·10<Sup>−5</Sup> <Ref of={'Bertotti, Iess & Tortora, "A test of general relativity using radio links with the Cassini spacecraft", Nature 425:374'} year="2003" at="https://doi.org/10.1038/nature01997" />, where the metric above would say exactly 1 (not yet derived, see above). And close to one, the shadow of Sgr A* comes out within <V>δ</V> = −0.08 ± 0.09 of Schwarzschild's <Ref of={'Event Horizon Telescope Collaboration, "First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric", ApJL 930:L17'} year="2022" at="https://doi.org/10.3847/2041-8213/ac6756" />, where the metric above would say 0.</span></Para>
 
           <Para>[TODO] <span className="bp5-text-muted">What's derived here is the metric. Mercury's perihelion and the Shapiro delay follow from it the way they do in general relativity, but they're not run off the rules yet.</span></Para>
         </Section>
@@ -455,7 +455,7 @@ const Physics = () => {
 
           <Para>[TODO] Think of what a body is up against. All around it the vacuum is busy: every tick, rays meet and annihilate (G/1), and empty points expand again (G/2). Wherever it can, the vacuum makes room. Except where a body is. At its boundary, the vacuum tries to expand into it, and it can't: the body is in the way.</Para>
 
-          <Para>[TODO] So where does that go? Remember the freedoms we left a source: (G/S.v) whether and how it moves, and (G/S.2) what happens to the rays which pass through its boundary. Up to now we let a source simply be pushed by whatever arrives. But it doesn't have to let go of that push right away. A source isn't a single ray, it's a whole lot of them together, so it can hold on to what it's pushed by for a while. That's not a new rule, it's just one way of filling in a freedom we already had: a source holds what it meets.</Para>
+          <Para>[TODO] So where does that go? Remember the freedoms we left a source: (G/S.v) whether and how it moves, and (G/S.2) what happens to the rays which pass through its boundary. Up to now we let a source simply be pushed by whatever arrives. But it doesn't have to let go of that push right away. A source isn't a single ray, it's a whole lot of them together, so it can hold on to what it's pushed by for a while. The rules don't say how; what is run here holds it by √(¼ + a<Sub>0</Sub>m/|h|) − ½, which is the simple interpolation of MOND written in, not derived. So read what follows as that holding's consequences.</Para>
 
           <Para>[TODO] And it lets what it holds go the only way anything ever goes back to the vacuum: in pairs, since a ray only ever annihilates with one facing it (G/1). Where does it let it go? Right there at its boundary, into the room the vacuum was trying to make there and couldn't. That room is the vacuum's, not the body's, so we don't get to pick how much of it there is. And it pushes back. So a body gets pushed twice: once by what arrives, and once more by letting go of what it held.</Para>
 
@@ -467,25 +467,25 @@ const Physics = () => {
 
           <Eq theory="G" theorem="rotation.curve"/>
 
-          <Para>[TODO] Which is two things at once. Where what arrives is far above <V>a</V><Sub>0</Sub>, it's just <V>g</V><Sub>N</Sub>: Newton, so the solar system doesn't change. Where it's far below, it's √(<V>g</V><Sub>N</Sub> <V>a</V><Sub>0</Sub>), which falls as 1/<V>R</V> instead of 1/<V>R</V><Sup>2</Sup>. Put that in <V>v</V><Sup>2</Sup> = <V>R</V><V>g</V>, and <V>R</V> drops out: <V>v</V><Sup>4</Sup> = <V>G</V><V>M</V><V>a</V><Sub>0</Sub>. The speed stops falling. A flat rotation curve, and one which only depends on the mass of what's actually there.</Para>
+          <Para>[TODO] Which is two things at once. Where what arrives is far above <V>a</V><Sub>0</Sub>, it's just <V>g</V><Sub>N</Sub>: Newton, but not exactly: a residual of a<Sub>0</Sub> stays at every distance, which moves Saturn's perihelion by about 7″ a century, far more than is allowed. Where it's far below, it's √(<V>g</V><Sub>N</Sub> <V>a</V><Sub>0</Sub>), which falls as 1/<V>R</V> instead of 1/<V>R</V><Sup>2</Sup>. Put that in <V>v</V><Sup>2</Sup> = <V>R</V><V>g</V>, and <V>R</V> drops out: <V>v</V><Sup>4</Sup> = <V>G</V><V>M</V><V>a</V><Sub>0</Sub>. The speed stops falling. A flat rotation curve, and one which only depends on the mass of what's actually there.</Para>
 
           <Para>[TODO] <span className="bp5-text-muted">If that looks familiar: a pull that goes over from <V>g</V><Sub>N</Sub> to √(<V>g</V><Sub>N</Sub> <V>a</V><Sub>0</Sub>) is <Ref of={'Milgrom, "A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis", ApJ 270:365'} year="1983" at="https://doi.org/10.1086/161130" />'s, and of all the ways of going from one end to the other, this one is the "simple" one <Ref of={'Famaey & Binney, "Modified Newtonian dynamics in the Milky Way", MNRAS 363:603'} year="2005" at="https://doi.org/10.1111/j.1365-2966.2005.09474.x" /> picked by hand. Here it isn't picked: it's what a store emptied in pairs comes to.</span></Para>
 
           <Head>Where <V>a</V><Sub>0</Sub> comes from</Head>
 
-          <Para>[TODO] Then there's <V>a</V><Sub>0</Sub>, the room the vacuum would have made. That's not something we get to choose either: it's what the settled vacuum does. Of all the creation (G/2) it tries, it blocks most of it itself, rays sitting on points stop them from expanding. A body can only keep from growing what the vacuum would actually have made of itself, that share it doesn't block (1 − <V>A</V>). And it keeps it from growing at the rate the vacuum makes room, before folds take any of it back:</Para>
+          <Para>[TODO] Then there's <V>a</V><Sub>0</Sub>, the room the vacuum would have made. That's not something we get to choose either: it's what the settled vacuum does. Of all the creation (G/2) it tries, it blocks most of it itself, rays sitting on points stop them from expanding. A body can only keep from growing what the vacuum would actually have made of itself, that share it doesn't block (1 − <V>A</V>). And it keeps it from growing at the rate the vacuum makes room, and nothing takes that room back. That's a fixed acceleration in the rules' own units, steps a tick²:</Para>
 
           <Eq theory="G" theorem="a0.empty"/>
 
-          <Para>[TODO] That's in a world with nothing else in it. Ours has matter in it. And matter does two things here: it sends rays the vacuum makes room from, so the world as a whole grows faster with it; and it changes the vacuum a body meets, so <V>a</V><Sub>0</Sub> changes with it too. So there's two easy readings, both wrong: that <V>a</V><Sub>0</Sub> is the empty world's and only the growth changes, or that <V>a</V><Sub>0</Sub> grows right along with it. Running the vacuum with matter in it, it does neither. <V>a</V><Sub>0</Sub> follows the world's growth, but not all the way:</Para>
+          <Para>[TODO] That's in a world with nothing else in it. Ours has matter in it. And matter does two things here: it sends rays the vacuum makes room from, so the world as a whole grows faster with it; and it changes the vacuum a body meets, so <V>a</V><Sub>0</Sub> changes with it too. Running the vacuum with matter in it, each point does grow faster, and <V>a</V><Sub>0</Sub> rises with it, but less. What doesn't follow is a number to hold it to: every point grows by the same amount each tick, so as a share of what's already there - which is what a recession measures - the world's growth falls as 1/<V>t</V>, and matter's extra fades with it. That makes <V>a</V><Sub>0</Sub>/<V>c</V><V>H</V> rise with the world's age in ticks, and the rules don't say how long a tick is:</Para>
 
           <Eq theory="G" theorem="a0.measured"/>
 
-          <Para>[TODO] <span className="bp5-text-muted">The one thing taken from measurement there is how much matter there is, the Ω<Sub>Λ</Sub>: how much faster our world grows than its vacuum alone would. Everything else is the rules'. Note that this makes <V>a</V><Sub>0</Sub> something dynamic: earlier, with more matter around, <V>a</V><Sub>0</Sub>/<V>c</V><V>H</V> would have been smaller.</span></Para>
+          <Para>[TODO] <span className="bp5-text-muted">Open: so <V>a</V><Sub>0</Sub> ≈ <V>c</V><V>H</V><Sub>0</Sub> is not derived here. These rules make a world that slows as it grows (<V>L</V> ∝ <V>t</V><Sup>1/3</Sup>, <V>q</V> = +2, a third of 1/<V>H</V><Sub>0</Sub> old), where what's measured accelerates. A world with one <V>H</V> would need a point to create once for every point it stands for, which G/2 doesn't do. The galaxies below use <V>a</V><Sub>0</Sub> = .054 <V>c</V><V>H</V><Sub>0</Sub>, read where the world grows 1/√Ω<Sub>Λ</Sub> faster per point: a pick, not the rules'.</span></Para>
 
           <Head>Against what's measured</Head>
 
-          <Para>[TODO] So let's check it. Take every galaxy SPARC measured, lay each from its own gas, disc and bulge at their own mass-to-light, and run it on that law. Nothing is fitted. Newton is off by 0.26 dex over the 3166 radii they measured; this is off by 0.09:</Para>
+          <Para>[TODO] So let's check it. Take every galaxy SPARC measured, lay each from its own gas, disc and bulge at their own mass-to-light, and run it on that law. Nothing is fitted but <V>a</V><Sub>0</Sub>. Newton is off by 0.26 dex over the 3166 radii they measured. With <V>a</V><Sub>0</Sub> = .054 <V>c</V><V>H</V><Sub>0</Sub> the law is off by 0.11, every speed about 14% low (Tully-Fisher 0.56 dex off); anywhere in .136-.2 <V>c</V><V>H</V><Sub>0</Sub> it's off by 0.088-0.092. So this tests the form of the law, not where <V>a</V><Sub>0</Sub> comes from:</Para>
 
           <Para>[TODO] <span className="bp5-text-muted">The galaxies, their curves and their gas, disc and bulge, are SPARC's <Ref of={'Lelli, McGaugh & Schombert, "SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves", AJ 152:157'} year="2016" at="https://doi.org/10.3847/0004-6256/152/6/157" />, the Tully-Fisher galaxies are from <Ref of={'Lelli, McGaugh, Schombert, Desmond & Katz, "The baryonic Tully-Fisher relation for different velocity definitions and implications for galaxy angular momentum", MNRAS 484:3267'} year="2019" at="https://doi.org/10.1093/mnras/stz205" />, and the six discs from ten billion years ago are <Ref of={'Genzel et al., "Strongly baryon-dominated disk galaxies at the peak of galaxy formation ten billion years ago", Nature 543:397'} year="2017" at="https://arxiv.org/abs/1703.04310" />'s.</span></Para>
 
@@ -504,22 +504,188 @@ const Physics = () => {
             <Col xs={12} md={8} lg={6}><Film id="galaxy.many"/></Col>
           </Row>
 
-          <Para>[TODO] And since it's a local thing, every star held by what it meets, it's equal and opposite, and we can run whole galaxies on it. The Milky Way, laid from what's measured of it, goes round flat at about 220 km/s. And Andromeda, at the angle it's measured at, coming at us as measured: under these rules the two are bound. They pass some 35 kpc apart, swing out, and come back together about 2 Gyr later:</Para>
+          <Para>[TODO] It's a local thing, every star held by what it meets, but it is not equal and opposite: each body's holding is its own, and the rules' pull itself balances only between dim bodies. The films below run on it, with each star's mass given by hand. The Milky Way, laid from what's measured of it, goes round flat at about 220 km/s. And Andromeda, at the angle it's measured at, coming at us as measured: under these rules the two are bound. They pass some 35 kpc apart, swing out, and come back together about 2 Gyr later:</Para>
 
           <Row center="xs">
             <Col xs={12} md={8} lg={6}><Film id="video.milkyway"/></Col>
             <Col xs={12} md={8} lg={6}><Film id="video.andromeda"/></Col>
           </Row>
+
+          <Para>[TODO] <span className="bp5-text-muted">The galaxy films and the two videos move their stars on the law worked out on 12-24 (5dd02e00), with a₀ read as .054 c H₀; the rules as they stand now give a₀ only in steps a tick² and leave a₀/c H₀ open (a0.empty), so these are a reading of the law, not the rules run.</span></Para>
           <Row center="xs">
             <Col xs={12}><WideFilm id="video.collision"/></Col>
           </Row>
 
           <Para>[TODO] <span className="bp5-text-muted">All of this runs on the continuous model of the rules. Whether a source holding what it meets falls out the same way on the discrete rays themselves, I'll explore in a later section.</span></Para>
         </Section>
+        <Section head="The dynamics, surveyed">
+          <Para>[TODO] Everything above is a handful of settings: a body alone, two bodies, one moving. So let's run the rules in every setting we can think of: bodies of many points, a third body in the way, bodies sending on some ticks only, the vacuum knocked about. Each one goes on the field and, where it can be afforded, on the rays as well. Here is what came out. The ones marked proved are theorems, derived like the ones above, and the rest are measured, open, or didn't hold up.</Para>
+
+          <div style={{ textAlign: 'left', width: '100%', fontSize: '0.92em', lineHeight: 1.55 }}>
+            {([
+              ['proved', 'gravity.superposition', 'A line, a sheet and a shell pull as their points do, each by Newton, added up: a sheet pulls the same however far away you are, a line falls as 1/R, and inside a shell there\'s no pull (to 0.07%).'],
+              ['proved', 'gravity.shielding', 'A body on the line between two others takes from their pull, 0.52 of its brightness while it\'s dim and 32% at brightness 1. Off the line it takes none. Gravity is screened, as in Majorana\'s absorption.'],
+              ['proved', 'gravity.phase', 'Two bodies sending every other tick pull each other only when the second sends R − 1 ticks after the first: at even distances on opposite ticks, at odd ones on the same. The pull is in the beat.'],
+              ['proved', 'gravity.waves', 'When a source swings its sending, its pull on average follows, but the swing itself is lost within about a quarter of a period in steps. No wave is sent on. That\'s at odds with LIGO.'],
+              ['proved', 'dynamics.selfpush', 'A body going, with nothing else around, pushes itself along, on the rays (53σ with only its own rays, 4.4 times the field\'s in the settled vacuum) and on the field. Above a speed between 0.71 and 0.89 it pushes itself back. So bodies left alone are driven to that speed.'],
+              ['proved', 'dynamics.attractor', 'From any start between all dark and all lit, both levels come to the same fifth. All dark stays dark and all lit stays all lit (the beat).'],
+              ['proved', 'dynamics.wave', 'A swing in how much of the vacuum is lit is made up within one tick on both levels. What\'s left is the heading, which spreads (as k²) rather than travels.'],
+              ['proved', 'dynamics.wind', 'A vacuum going one way as a whole keeps every bit of its heading, on both levels, and it\'s lit more than one at rest. So the vacuum at rest is a frame of its own.'],
+              ['measured', 'clock', 'A clock held near a body, read by what it sends itself, carries no Φ beyond two steps out. On the field its rate is off by 10⁻⁵ where −Φ is 10⁻⁴. The held clock\'s slowing is only in the Doppler reading.'],
+              ['measured', 'moving pair', 'Two bodies going side by side pull each other 0.27 as hard at β = 0.45, and 0.06 as hard at β = 0.71, as when at rest. Their clocks alone would say 0.8 and 0.5.'],
+              ['measured', 'plates', 'Two dark sheets push and pull in turn as they\'re moved a step apart: attract at 1, repel at 2, attract at 3, each about 8 times weaker. That\'s not Casimir\'s 1/g⁴.'],
+              ['measured', 'switching on', 'When a source lights, its outflow arrives at c (after R − 1 ticks), is half there after about 3R, and nine tenths after about 6.5R.'],
+              ['measured', 'isotropy', 'The pull along an axis, a face diagonal and a body diagonal of the box agrees to ±15%.'],
+              ['measured', 'a ball\'s mass', 'A dim ball\'s mass is its points\' (0.066-0.074 a point, from 1 to 343 points). A bright one\'s inside counts about half: 3.4 a point against 4.3 for its shell.'],
+              ['measured', 'the ways', 'ρ∞ depends on the number of ways only, not on the dimension. The gap between the rays and the field shrinks as the ways grow (0.08 at 2, 0.04 at 6, 0.01 at 12, 0.0003 at 24).'],
+              ['open', 'beams', 'A beam sent one way fills the box\'s cross-section within about 12 steps, and on the field its flux falls off along it, about as e<Sup>−d/18</Sup>, even after 400 ticks of settling. On the rays it\'s too noisy to say yet. That bears on whether light goes straight.'],
+              ['open', 'Hubble tension', 'H grows with the matter where it\'s measured (a0.measured), so a denser neighbourhood reads a higher H. Ours is measured to be less dense than average, so the sign is the wrong way round for the tension.'],
+              ['proved', 'em.steer', 'The vacuum\'s polarity noise turns every charge on almost every pass (98% on the rays, 97% on the field), so charges diffuse rather than coast.'],
+              ['proved', 'em.keep', 'Refraction keeps a share of where the polarity heads: 0.88, 0.44 and 0.31 at ρ = 0.05, 0.2 and 0.4, derived from one point\'s trades.'],
+              ['proved', 'em.cloud', 'A nucleus\'s polarity in the vacuum is a screened field, e^(−R/ℓ)/R, with ℓ ≈ 8.7 steps (XOR) and 4.2 (XOR+XOR). The levels agree within 10%.'],
+              ['proved', 'em.pass', 'Every XOR and XOR+XOR rule agrees between the levels for one pass. The steered /c is 1.9% off, which is the shared-B correlation.'],
+              ['measured', 'electron cloud', 'On the rays a free charge opposite to a held nucleus spends 5-7 times longer within 3 steps of it than a random wanderer would, and an alike one 0.7 times.'],
+              ['open', 'held self-push', 'The S hold multiplies the self-push 12-30 times, and at rest it makes something of the field\'s rounding (3.6·10⁻⁵ a tick).'],
+            ] as [string, string, string][]).map(([status, what, claim], i) => <div key={i} style={{ display: 'flex', gap: '0.8em', padding: '0.15em 0' }}>
+              <span style={{ minWidth: '1.8em', color: FAINT }}>{i + 1}.</span>
+              <span style={{ minWidth: '5.2em', color: status === 'proved' ? '#7fb8d4' : status === 'measured' ? '#c6c9d4' : status === 'open' ? '#e0a878' : 'indianred' }}>{status}</span>
+              <span style={{ minWidth: '11em', fontFamily: JetBrainsMono.family, fontSize: '0.9em' }}>{what}</span>
+              <span>[TODO] {claim}</span>
+            </div>)}
+          </div>
+
+          <Head>Bodies of many points</Head>
+
+          <Para>[TODO] Take a body that isn't a point: a line through the whole box, a sheet across it, a shell. While every point of it is dim, the pull is linear in each point's brightness, so whatever B is pulled by because one of A's points sends is that point's alone. If the pull is Newton's, a sheet should pull the same however far away you are, a line should fall as 1/R, and inside a shell there should be nothing. In a wrapped box all three get the box's copies on top. So divide each pull by Newton summed over the points, copies and all, and it should come out as one number, whatever the shape:</Para>
+
+          <Eq theory="G" theorem="gravity.superposition"/>
+
+          <Para>[TODO] And it does: 0.074 for a point, a line, a sheet and a shell, to 8.5%. Inside the shell what's left is less than a tenth of a percent of what the same mass would pull at its middle. So a galaxy can be laid as its stars, and Newton's shell theorem is the rules', to 8.5%, on the same 24 ways.</Para>
+
+          <Para>[TODO] Put a third body on the line between two others, and the pull between them drops. It's the rays on their way that it meets (G/1), not the vacuum around B, so off the line it takes nothing:</Para>
+
+          <Eq theory="G" theorem="gravity.shielding"/>
+
+          <Para>[TODO] <span className="bp5-text-muted">That's gravitational shielding, which Majorana looked for in 1920. Lunar ranging bounds it on Earth below 10<Sup>−21</Sup> m²/kg. To hold this to that bound, we first need a step and a tick in metres and seconds, which we don't have yet.</span></Para>
+
+          <Head>When a source sends</Head>
+
+          <Para>[TODO] Now let two bodies send every other tick. Whether they pull each other depends on which ticks: a ray A sends at <V>s</V> is on B's last edge at <V>s</V> + <V>R</V> − 1, and it's only taken there by a ray B sends out that same tick. So the pull is where their two sendings coincide, and the two phases together give exactly half of what sending always gives:</Para>
+
+          <Eq theory="G" theorem="gravity.phase"/>
+
+          <Para>[TODO] That's like the first of the three facts about why there is gravity, but the beat here is the two bodies' own sending: the settled vacuum doesn't beat (dynamics.attractor), only one started all lit does.</Para>
+
+          <Para>[TODO] Then let one source switch on and off at a slower period <V>P</V>. On average its pull follows it, half on, half the pull. But the swing doesn't arrive. A wave going at c would give back at least the swing, and more the faster it goes: that part is what radiates. Here it's the other way round. The swing is lost, the more the further and the faster, within about a quarter of a period's steps:</Para>
+
+          <Eq theory="G" theorem="gravity.waves"/>
+
+          <Para>[TODO] Every ray goes at c, but only the front of the pull does. The rays that carry it are taken and remade on the way (G/1, G/2), and what they carry is only kept as a count made up again, which forgets when. Turn a source on in the vacuum and its outflow arrives at <V>R</V> after <V>R</V> − 1 ticks, but it's only half there after about 3<V>R</V> and nine tenths after about 6.5<V>R</V>.</Para>
+
+          <Para>[TODO] <span className="bp5-text-muted">This is a real problem. LIGO and Virgo see gravitational waves from black holes a billion light years away, and GW170817 arrived within two seconds of its light after 130 million years. Under these rules, as they stand, nothing a source does in time would be sent on as a wave. And since both lengths are in steps, it doesn't help that a tick's length isn't fixed.</span></Para>
+
+          <Head>A body going</Head>
+
+          <Para>[TODO] Let a body go, with nothing else around and nothing holding it. What it sends, it sends every way alike, so on its own that gives no push. But it's pushed toward the folds its rays take part in (G/1), and going, it sends a step a tick while it moves β of one: it meets more of the vacuum's rays ahead than behind, and those folds push it forward. And it's pushed along, with no speed at which that stops but its own c, so a body let go does not coast: Newton's first law fails here, and that is the rules' as they stand:</Para>
+
+          <Eq theory="G" theorem="dynamics.selfpush"/>
+
+          <Para>[TODO] On the rays too, and in both directions, so it's not the field's closure. Above β* it pushes itself back instead. So a body at rest stays at rest, but one going is driven toward β*, from below and from above. Bodies in the sky don't do that, so something here isn't right yet. And it's not something the full vacuum undoes: in the settled vacuum the rays push it along 4.4 times as hard as the field does (0.152 ± 0.03 a tick against 0.035). So either how a source is pushed is still wrong (G/S.v is the source's freedom), or bodies only keep their speed with the S hold balancing it. Which one, I don't know yet.</Para>
+
+          <Para>[TODO] <span className="bp5-text-muted">Held by S, a pull that small is in the root regime everywhere in the box, so the self-push is held too: 12-30 times larger, and a body at rest picks up the field's own rounding. Worth checking against the galaxy films.</span></Para>
+
+          <Para>[TODO] Two bodies going side by side are another place where going matters more than it should. At β = 0.45 they pull each other 0.27 as hard as when at rest, and at 0.71 only 0.06 as hard. Their clocks alone would give 0.8 and 0.5. Relativity says side by side at the same speed is the same as at rest, so this is the frame the vacuum is at rest in, showing.</Para>
+
+          <Head>The vacuum, knocked about</Head>
+
+          <Para>[TODO] Start the vacuum anywhere between all dark and all lit, and it comes back to the same fifth, on both levels:</Para>
+
+          <Eq theory="G" theorem="dynamics.attractor"/>
+
+          <Para>[TODO] Lay it unevenly, more lit here and less there, and nine tenths of that is gone within one tick at every wavelength, on both levels. What's left is a slow swing the other way, and it dies as <V>k</V><Sup>2</Sup>: it spreads, it doesn't travel. That's the heading. No rule changes it, so it can only move with the rays that carry it, handed on whenever they're taken:</Para>
+
+          <Eq theory="G" theorem="dynamics.wave"/>
+
+          <Para>[TODO] And a whole vacuum going one way keeps going, every bit of its heading kept on both levels. It's also lit a little more than one at rest. So the rules can tell a vacuum at rest from one that's going, and the one at rest is the one with the least lit:</Para>
+
+          <Eq theory="G" theorem="dynamics.wind"/>
+
+          <Para>[TODO] <span className="bp5-text-muted">That's why the moving pair and the self-push see a frame: the vacuum has one. Whatever drift the vacuum started with, it would still have.</span></Para>
+
+          <Head>Measured, not yet proved</Head>
+
+          <Para>[TODO] A clock held near a body. What it sends is ε(1 − ρ) on its ways (G/S.1), so its own rate only changes where the vacuum round the body is lit differently. And that's screened within two steps: at 3 to 8 steps from a body at 0.25 the rate is off by 10<Sup>−5</Sup> to 10<Sup>−7</Sup>, where −Φ is 10<Sup>−4</Sup>. So a held clock doesn't slow by its own sending. Its slowing in gravity.metric comes from the Doppler reading, a held clock against a falling one passing it. Two held clocks counting each other's rays would, as the rules stand, see no shift between them. <span className="bp5-text-muted">Worth settling before Pound-Rebka is claimed.</span></Para>
+
+          <Para>[TODO] Two sheets that send nothing, a gap apart. They attract at 1, repel at 2, attract at 3, repel at 4, each time about 8 times weaker. It's the vacuum's own period of two, the beat again. Casimir's plates attract as 1/<V>g</V><Sup>4</Sup>, and this isn't that.</Para>
+
+          <Para>[TODO] A ball's mass. Dim, it's its points' mass, 0.066 to 0.074 a point from 1 point to 343. Bright (0.4), its inside counts about half: 3.4 a point against 4.3 for the shell around it. The pull is the same along an axis, a face diagonal and a body diagonal to ±15% (on 24 ways whose fourth moment is alike every way). The settled vacuum depends only on how many ways a point has, not on how many dimensions, and the rays come closer to the field the more ways there are: 0.08 apart at 2 ways, 0.04 at 6, 0.01 at 12, 0.0003 at 24.</Para>
+
+          <Para>[TODO] <span className="bp5-text-muted">Open: a beam sent one way only fills the box's cross-section within about 12 steps, and on the field its flux falls off along it. If that holds on the rays, light doesn't go straight, and images of distant galaxies wouldn't be sharp. The rays are too noisy to say yet. And the Hubble tension: H grows with the matter where it's measured (a0.measured), so a denser neighbourhood reads a higher H. But ours is measured to be less dense than average (the KBC void), so the sign is the wrong way round.</span></Para>
+
+          <Head>Electromagnetism</Head>
+
+          <Para>[TODO] Give every ray a polarity, + or −, and everything in G still happens, only now it matters which two meet. Opposite ones meet as G's do: both go dark, and the points fold. Alike ones don't: both turn back, and a point is made between them. The vacuum makes rays as before, a line at a time, and the two rays of a line it lights are always opposite: what's made from nothing adds up to nothing. That's G<Sup>XOR</Sup>.</Para>
+
+          <Para>[TODO] Each rule does the same on the rays as on the field, one pass from a start where no way knows of another. That's checked for every rule, on how many rays there are, on the sum of their polarities and charges, and on where the polarity heads:</Para>
+
+          <Eq theory="G" theorem="em.pass"/>
+
+          <Para>[TODO] One thing the field didn't have at first. A trade (G/t) swaps two lit ways for two dark ones with the same heading, and each ray takes its polarity along. Two alike ones traded keep where the polarity heads exactly; only opposite ones move it. So a pass doesn't mix a point's polarity over its ways. It mostly keeps it going where it went:</Para>
+
+          <Eq theory="G" theorem="em.keep"/>
+
+          <Para>[TODO] Then a charge on top of the polarity: G<Sup>XOR+XOR</Sup>. Polarity decides what happens when two rays meet, and charge which way a ray turns in the field of the polarities beside it, one way round, as often as they add up to. Far from anything they add up to nothing on average, but never at one point: about five lit ways beside a ray, each + or −, don't cancel. So a charge is turned on almost every pass, near a body and far from it alike. It doesn't go straight through the vacuum. It's scattered by it every tick:</Para>
+
+          <Eq theory="G" theorem="em.steer"/>
+
+          <Para>[TODO] Now a nucleus: a held body that sends +. The vacuum round it takes on its polarity, but not as 1/<V>R</V>. Opposite rays meeting are gone, and the vacuum keeps making both alike, so what the nucleus sends is used up on the way, and the cloud is cut off after a few steps, as a screened field is. Both levels agree on it:</Para>
+
+          <Eq theory="G" theorem="em.cloud"/>
+
+          <Para>[TODO] <span className="bp5-text-muted">So as the rules stand, a polarity's field has a range of a few places (an axis step; a diagonal one is √2), though how far depends on the form it's fitted with and on the box: ℓ from 3.6 to 5.8 with polarity only, 3.9 to 4.6 with charge too, in a box of 36. A field with a range is what a photon with mass would give. Whether ℓ goes to infinity as the vacuum gets emptier, or stays a few steps, is the next thing to measure.</span></Para>
+
+          <Para>[TODO] And an electron: a body of one point, free, next to the nucleus. The vacuum's folds knock a body that small about every tick, so it wanders. Over 8 runs of 1500 ticks (hydrogen.electron) it spends 2 to 3.3 times as long within three places of the nucleus as a point drawn at random would, and 6 to 11 times within two, whatever its signs: alike in both it sticks the most (3.3 ± 0.7 within three), opposite in both 2.4 ± 0.7, and the four cases are within their errors of each other. So neither its polarity nor its charge makes a difference the runs can tell. Beyond six places it's everywhere alike. So it sticks to the nucleus's edge. It doesn't make a cloud with a radius of its own.</Para>
+
+          <Para>[TODO] <span className="bp5-text-muted">That's not hydrogen yet. An orbital needs a pull that reaches further than the body is knocked about, and here both are a few steps. The pictures of an s, p or d cloud in the editor are the vacuum's charge round a nucleus sending its signs that way: the shape is what the nucleus sends, cut off by the screening, not something the rules choose. Hydrogen from the rules is still open.</span></Para>
+
+          <Eq theory="G" theorem="em.cloud"/>
+        </Section>
       </Section>
 
       <Section head="What's next? (magnetism)">
+        <Head>The rules, signed</Head>
 
+        <Para>[TODO] G<Sup>XOR</Sup> is G with every ray + or −, and its rules are G's, read with the signs. (G<Sup>XOR</Sup>/M.1): two opposite rays that meet do as G's do, both are gone and the two points fold into one.</Para>
+
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.xor.opposite"/></Col>
+        </Row>
+
+        <Para>[TODO] Two alike ones don't: they turn back the way they came.</Para>
+
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.xor.alike"/></Col>
+        </Row>
+
+        <Para>[TODO] (G<Sup>XOR</Sup>/M.2): a dark point lights the rays a step on, both ways, as G's does, but as an opposite pair, one + and one −. So what's made from nothing adds up to nothing.</Para>
+
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.xor.creation"/></Col>
+        </Row>
+
+        <Head>Hydrogen</Head>
+
+        <Para>[TODO] Let a nucleus send as it likes, which ways it lights and on which ticks of its period, and with which sign. That's the one thing put in, the way where a body starts is put in. Everything after it is the rules': how what it sends spreads, how the vacuum screens it, and where the signs end up. With the right sending, the vacuum round the nucleus takes every one of hydrogen's twelve lowest states: the s clouds and their shells, the p lobes, the d's four leaves and their cones, the f's eight.</Para>
+
+        <Row center="xs">
+          <Col xs={12} md={4}><Film id="atom.cloud.210"/></Col>
+          <Col xs={12} md={4}><Film id="atom.cloud.320"/></Col>
+          <Col xs={12} md={4}><Film id="atom.cloud.432"/></Col>
+        </Row>
+
+        <Para>[TODO] <span className="bp5-text-muted">Not every one is exact: 4s shows two of its three shells (the third would need a bigger box than fits on the card), and the outer shells of 4d and 4f turn once more than hydrogen's do.</span></Para>
+
+        <Para>[TODO] So the rules can hold a hydrogen atom. What they don't say yet is why it's those states. The sending that makes each one was found by asking for that state, so nothing yet says a nucleus sends like that, or that only these twelve hold: why the vacuum round a nucleus keeps a 2p and not anything in between, and what sets their sizes and energies. That's the question now. Why do those sendings, and only those, come out as hydrogen?</Para>
       </Section>
 
       {/*
