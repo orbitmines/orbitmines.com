@@ -523,6 +523,7 @@ const Physics = () => {
 
           <div style={{ textAlign: 'left', width: '100%', fontSize: '0.92em', lineHeight: 1.55 }}>
             {([
+              ['measured', 'gravity.newton', 'Two dim bodies pull as 1/R² from R 4 to 20 once the pull has settled: the slope is 2.03 from R 8 to 20, and boxes of 32 and 48 agree (7.23 and 7.20 at R 8). R 6 is 5% high, from what a body does to the vacuum within a few steps. The pull takes longer to settle the further apart they are: nine tenths of it by tick 40 at R 8, 60 at R 12, 140 at R 20.'],
               ['proved', 'gravity.superposition', 'A line, a sheet and a shell pull as their points do, each by Newton, added up: a sheet pulls the same however far away you are, a line falls as 1/R, and inside a shell there\'s no pull (to 0.07%).'],
               ['proved', 'gravity.shielding', 'A body on the line between two others takes from their pull, about 0.55 of its brightness while it\'s dim (0.52 before the field was run in 64 bits) and 32% at brightness 1. Off the line it takes none. Lunar ranging then bounds the Earth\'s brightness to under 8·10⁻¹⁴ a way, and a step to under about 8 km: the first tie of the rules to real matter.'],
               ['proved', 'gravity.phase', 'Two bodies sending every other tick pull each other only when the second sends R − 1 ticks after the first: at even distances on opposite ticks, at odd ones on the same. The beat is the two bodies\' own sending; the settled vacuum doesn\'t beat (dynamics.attractor).'],
