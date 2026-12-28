@@ -684,6 +684,8 @@ const Physics = () => {
 
           <Eq theory="G" theorem="em.pass"/>
 
+          <Para>[TODO] <span className="bp5-text-muted">Over many passes the two levels part. The field takes every way as independent of every other, which is the molecular-chaos (Boltzmann) level of lattice-gas kinetic theory, and without folds that leaves it about 7% short of the rays' vacuum. The next order, which follows the pairs that meetings correlate, is the ring kinetic equation, derived for automata like these whose rules lack semi-detailed balance <Ref of={'Bussemaker, Ernst & Dufty, "Generalized Boltzmann equation for lattice gas automata", J. Stat. Phys. 78:1521'} year="1995" at="https://doi.org/10.1007/BF02180141" />. Those same automata carry correlations of what they conserve that fall off only as a power of distance <Ref of={'Bussemaker & Ernst, "Microscopic theory for long range spatial correlations in lattice gas automata", Phys. Rev. E 53:5837'} year="1996" at="https://arxiv.org/abs/cond-mat/9603030" />. If the vacuum has such a tail, no layer that follows only near pairs can close the field.</span></Para>
+
           <Para>[TODO] One thing the field didn't have at first. A trade (G/t) swaps two lit ways for two dark ones with the same heading, and each ray takes its polarity along. Two alike ones traded keep where the polarity heads exactly; only opposite ones move it. So a pass doesn't mix a point's polarity over its ways. It mostly keeps it going where it went:</Para>
 
           <Eq theory="G" theorem="em.keep"/>
