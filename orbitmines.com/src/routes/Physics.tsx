@@ -845,6 +845,58 @@ const Physics = () => {
         <Para>[TODO] <span className="bp5-text-muted">If that pull comes from the nucleus's own field, that field isn't screened after all: read as flux through whole shells, a sender's polarity falls as 1/<V>r</V> out to the box's edge. So a 1/<V>r</V> pull is there to be had; whether it binds a cloud, and at what size, is to be run again in a box big enough.</span></Para>
       </Section>
 
+      <Section head="Physics, mapped onto the rules">
+        <Para>[TODO] Here is everything physics has, set against what it probably is in the rules, for each of the three theories. G has rays of one kind. G<Sup>XOR</Sup> signs every ray + or −. G<Sup>XOR<Sup>2</Sup></Sup> gives it a charge as well. Most of this is a guess at where to look, not a result: the last column says which is which. A dash means that theory has nothing to say there that the one before it didn't.</Para>
+
+        <div style={{ textAlign: 'left', width: '100%', overflowX: 'auto', fontSize: '0.85em', lineHeight: 1.45 }}>
+          <table className="bp5-html-table bp5-html-table-condensed bp5-html-table-striped" style={{ width: '100%' }}>
+            <thead>
+              <tr><th>physics</th><th>G</th><th>G<Sup>XOR</Sup></th><th>G<Sup>XOR<Sup>2</Sup></Sup></th><th>status</th></tr>
+            </thead>
+            <tbody>
+              {([
+                ['space', 'The graph of points. Two rays meeting fold their points into one, so space shrinks there. A point handed back grows it again.', '—', '—', 'the rules'],
+                ['the vacuum', 'A sea of rays made and annihilated, the same from every uneven start (lit about a tenth on the two-phase tick).', 'The same, made in opposite pairs, so it adds up to no sign.', 'The same, with charges.', 'measured'],
+                ['the speed of light', 'One step a tick along the graph. Folds shorten paths, so measured in the lattice\'s steps it can be more.', '—', '—', 'measured'],
+                ['time and clocks', 'One global tick. A body\'s clock is its own internal motion. A moving body spends some of its motion on moving, so its clock runs slower, as an aggregate.', '—', '—', 'open'],
+                ['mass', 'A region that turns rays and keeps sending them, holding space folded round it: its brightness.', 'Polarity made by turning.', '—', 'open'],
+                ['momentum and inertia', 'The net heading of rays, in whole kicks. A slow body moves now and then, and its speed is the average.', '—', '—', 'measured, in part'],
+                ['Newton\'s gravity', 'Space held folded by rays on folded points, plus the rays annihilating; the difference spreads through the vacuum at c. On the one-phase tick the pull went as 1/R² to 5%. On the two-phase tick it is being fixed.', 'The same, blind to sign.', '—', 'open'],
+                ['general relativity', 'Held space as the rate clocks run at. The rules so far give the ruler the clock\'s factor and not its inverse (γ = −1).', '—', '—', 'open'],
+                ['light bending, Shapiro delay', 'Folds shorten paths: lensing. Light is an aggregate and spreads. The sign is seen; the size is open.', '—', '—', 'open'],
+                ['gravitational waves', 'A swing in what a body sends. Dim bodies lose it within a quarter period, so only something as bright as a black hole sends one.', '—', '—', 'open'],
+                ['black holes', 'Bright bodies, where held space saturates. What fails for bright bodies is a prediction for black holes, not a failure.', '—', '—', 'idea'],
+                ['flat rotation curves (a0)', 'The vacuum without rays, expanding into the boundary. No reading of the rules gives the square root yet.', '—', '—', 'open'],
+                ['expansion, dark energy', 'Folded points (matter) slowly let go: points are added, so distances grow.', '—', '—', 'idea'],
+                ['charge', '—', 'A ray\'s sign. Made in opposite pairs, gone in opposite pairs, so the total is kept exactly.', 'A charge label. Charge is a region with more of one charge: made locally, annihilated elsewhere.', 'measured'],
+                ['Coulomb\'s law', '—', 'A sender\'s polarity, read as flux through whole shells, falls as 1/r and is not screened.', 'The charged field; which signs attract is still wrong.', 'open'],
+                ['magnetism', '—', 'Alike rays turn back, opposite ones annihilate: XOR, on every scale.', '—', 'open'],
+                ['light, photons', 'Packets of rays with vacuum between them, spaced by energy. Only something like a black hole sends a perfect oscillation.', 'Signed packets.', '—', 'open'],
+                ['spin', 'Closed sub-cycles of rays.', 'Sub-cycles of one sign.', 'Charged rays steering only onto free lines keep a sub-cycle whole.', 'open'],
+                ['exclusion (Pauli)', 'One ray to a way: every rule is one-to-one, so no two rays ever share a way.', '—', '—', 'idea'],
+                ['pair creation, antimatter', 'Creation lights both ways of a line at once.', 'One + and one −: a particle and its antiparticle.', 'Opposite charges as well.', 'the rules'],
+                ['superposition, interference', 'Refraction chosen by the point\'s own state, with no coin, and reversible where it acts: a quantum walk.', '—', '—', 'open'],
+                ['entanglement, Bell', 'Joins: connections between far points, as local as neighbours. Measured so far, they are a channel, not entanglement.', '—', '—', 'open'],
+                ['measurement, the Born rule', 'An outcome is a whole class of the rules\' states that end the same, as \'t Hooft has it. Probabilities are aggregates.', '—', '—', 'idea'],
+                ['hydrogen', '—', 'The cloud of signs round a nucleus that sends. Its shapes (whole l, 2l + 1 m\'s) come from the rules treating every way alike.', 'A nucleus of closed spaces. Handing rays back to it gives its electrons; on the two-phase tick only a tenth as many so far.', 'open'],
+                ['the elements', '—', '—', 'Nuclei of closed spaces, and how many electrons each keeps.', 'open'],
+                ['nuclear forces, the weak force', '—', '—', '—', 'idea'],
+                ['the arrow of time', 'Annihilation and creation can\'t be undone, and the vacuum settles from any start. Running back is replay from the start.', '—', '—', 'measured'],
+                ['heat, Brownian motion', 'A body knocked about by the vacuum, and the vacuum\'s fluctuations. Measured: equipartition; fluctuation-dissipation not yet tested.', '—', '—', 'measured, in part'],
+                ['Lorentz invariance', 'Only as an aggregate. The vacuum at rest is a frame of its own: a vacuum going one way keeps its heading.', '—', '—', 'open'],
+                ['the Casimir effect', 'Two sheets of bodies attract with a constant force from a gap of 5 on (Gauss), with a short-range part that alternates with the gap.', '—', '—', 'measured'],
+              ] as [string, string, string, string, string][]).map(([what, g, xor, xor2, status], i) => <tr key={i}>
+                <td style={{ fontFamily: JetBrainsMono.family, fontSize: '0.9em', whiteSpace: 'nowrap' }}>{what}</td>
+                <td>{g}</td><td>{xor}</td><td>{xor2}</td>
+                <td style={{ whiteSpace: 'nowrap', color: status === 'measured' ? '#c6c9d4' : status === 'open' ? '#e0a878' : status === 'idea' ? FAINT : '#7fb8d4' }}>{status}</td>
+              </tr>)}
+            </tbody>
+          </table>
+        </div>
+
+        <Para>[TODO] <span className="bp5-text-muted">That quantum mechanics could be how a deterministic automaton looks from inside is 't Hooft's <Ref of={"'t Hooft, \"The cellular automaton interpretation of quantum mechanics\", Springer"} year="2016" at="https://arxiv.org/abs/1405.1548" />. His later work splits an automaton's variables into fast ones, which sit in their ground state, the vacuum, and slow ones, which then obey quantum mechanics <Ref of={"'t Hooft, \"Fast vacuum fluctuations and the emergence of quantum mechanics\", Found. Phys. 51:63"} year="2021" at="https://arxiv.org/abs/2010.02019" /> <Ref of={"'t Hooft, \"Ontology in quantum mechanics\""} year="2021" at="https://arxiv.org/abs/2107.14191" />, close to the churning vacuum here. His step that updates the even sites, then the odd ones, each depending only on the other, is the same shape as the two-phase tick here. He gets no gravity out of an automaton, only black holes <Ref of={"'t Hooft, \"Black hole firewalls and quantum mechanics\""} year="2024" at="https://arxiv.org/abs/2401.16890" />.</span></Para>
+      </Section>
+
       {/*
         * The old gravity sections ("Gravity OLD", the XOR/Layer 2/Electromagnetism/Magnetism/QM sections, the
         * "AI Generated" block and its TODOs) are on the `physics-xor` branch, untouched.
