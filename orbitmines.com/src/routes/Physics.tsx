@@ -7,6 +7,7 @@ import Post, {
   Block,
 } from "../lib/post/Post";
 import { PHYSICS } from "./references";
+import { MATRIX } from "./PhysicsMatrix";
 
 import * as React from "react";
 import { notation } from "@orbitmines/physics/notation";
@@ -19,6 +20,9 @@ const { Bar, D, Eq, F, Film, Frac, Hat, Head, K, Rows, Sub, Sup, V } = notation(
 
 /** The colour the rest of the article uses for an aside inside a set line. */
 const FAINT = '#6c7080';
+
+/** A verdict's colour in the physics matrix. */
+const MATRIX_STATE: Record<string, string> = { holds: '#7fb8d4', partial: '#d8c890', fails: 'indianred', unknown: '#e0a878', 'not measurable': '#a0a4b0', 'not run': FAINT, idea: FAINT };
 
 /**
  * A paragraph that has anything but text in it.
@@ -846,50 +850,25 @@ const Physics = () => {
       </Section>
 
       <Section head="Physics, mapped onto the rules">
-        <Para>[TODO] Here is everything physics has, set against what it probably is in the rules, for each of the three theories. G has rays of one kind. G<Sup>XOR</Sup> signs every ray + or −. G<Sup>XOR<Sup>2</Sup></Sup> gives it a charge as well. Most of this is a guess at where to look, not a result: the last column says which is which. A dash means that theory has nothing to say there that the one before it didn't.</Para>
+        <Para>[TODO] Here is all of physics we could list, set against what it probably is in the rules, for each of the three theories. G has rays of one kind. G<Sup>XOR</Sup> signs every ray + or −. G<Sup>XOR<Sup>2</Sup></Sup> gives it a charge as well. Each row says what the world shows, and for each theory what it would probably be in the dynamics, with that theory's last verdict under it. Where a row is one of the tests the editor runs, the verdict is that test's (hover it for what was found); the rest are ideas, guesses at where to look. "as G" means the theory adds nothing there; a dash means it has nothing to say.</Para>
 
-        <div style={{ textAlign: 'left', width: '100%', overflowX: 'auto', fontSize: '0.85em', lineHeight: 1.45 }}>
-          <table className="bp5-html-table bp5-html-table-condensed bp5-html-table-striped" style={{ width: '100%' }}>
+        <div style={{ textAlign: 'left', width: '100%', overflowX: 'auto', fontSize: '0.8em', lineHeight: 1.4 }}>
+          <table className="bp5-html-table bp5-html-table-condensed" style={{ width: '100%' }}>
             <thead>
-              <tr><th>physics</th><th>G</th><th>G<Sup>XOR</Sup></th><th>G<Sup>XOR<Sup>2</Sup></Sup></th><th>status</th></tr>
+              <tr><th>physics</th><th>in the world</th><th>G</th><th>G<Sup>XOR</Sup></th><th>G<Sup>XOR<Sup>2</Sup></Sup></th></tr>
             </thead>
             <tbody>
-              {([
-                ['space', 'The graph of points. Two rays meeting fold their points into one, so space shrinks there. A point handed back grows it again.', '—', '—', 'the rules'],
-                ['the vacuum', 'A sea of rays made and annihilated, the same from every uneven start (lit about a tenth on the two-phase tick).', 'The same, made in opposite pairs, so it adds up to no sign.', 'The same, with charges.', 'measured'],
-                ['the speed of light', 'One step a tick along the graph. Folds shorten paths, so measured in the lattice\'s steps it can be more.', '—', '—', 'measured'],
-                ['time and clocks', 'One global tick. A body\'s clock is its own internal motion. A moving body spends some of its motion on moving, so its clock runs slower, as an aggregate.', '—', '—', 'open'],
-                ['mass', 'A region that turns rays and keeps sending them, holding space folded round it: its brightness.', 'Polarity made by turning.', '—', 'open'],
-                ['momentum and inertia', 'The net heading of rays, in whole kicks. A slow body moves now and then, and its speed is the average.', '—', '—', 'measured, in part'],
-                ['Newton\'s gravity', 'Space held folded by rays on folded points, plus the rays annihilating; the difference spreads through the vacuum at c. On the one-phase tick the pull went as 1/R² to 5%. On the two-phase tick it is being fixed.', 'The same, blind to sign.', '—', 'open'],
-                ['general relativity', 'Held space as the rate clocks run at. The rules so far give the ruler the clock\'s factor and not its inverse (γ = −1).', '—', '—', 'open'],
-                ['light bending, Shapiro delay', 'Folds shorten paths: lensing. Light is an aggregate and spreads. The sign is seen; the size is open.', '—', '—', 'open'],
-                ['gravitational waves', 'A swing in what a body sends. Dim bodies lose it within a quarter period, so only something as bright as a black hole sends one.', '—', '—', 'open'],
-                ['black holes', 'Bright bodies, where held space saturates. What fails for bright bodies is a prediction for black holes, not a failure.', '—', '—', 'idea'],
-                ['flat rotation curves (a0)', 'The vacuum without rays, expanding into the boundary. No reading of the rules gives the square root yet.', '—', '—', 'open'],
-                ['expansion, dark energy', 'Folded points (matter) slowly let go: points are added, so distances grow.', '—', '—', 'idea'],
-                ['charge', '—', 'A ray\'s sign. Made in opposite pairs, gone in opposite pairs, so the total is kept exactly.', 'A charge label. Charge is a region with more of one charge: made locally, annihilated elsewhere.', 'measured'],
-                ['Coulomb\'s law', '—', 'A sender\'s polarity, read as flux through whole shells, falls as 1/r and is not screened.', 'The charged field; which signs attract is still wrong.', 'open'],
-                ['magnetism', '—', 'Alike rays turn back, opposite ones annihilate: XOR, on every scale.', '—', 'open'],
-                ['light, photons', 'Packets of rays with vacuum between them, spaced by energy. Only something like a black hole sends a perfect oscillation.', 'Signed packets.', '—', 'open'],
-                ['spin', 'Closed sub-cycles of rays.', 'Sub-cycles of one sign.', 'Charged rays steering only onto free lines keep a sub-cycle whole.', 'open'],
-                ['exclusion (Pauli)', 'One ray to a way: every rule is one-to-one, so no two rays ever share a way.', '—', '—', 'idea'],
-                ['pair creation, antimatter', 'Creation lights both ways of a line at once.', 'One + and one −: a particle and its antiparticle.', 'Opposite charges as well.', 'the rules'],
-                ['superposition, interference', 'Refraction chosen by the point\'s own state, with no coin, and reversible where it acts: a quantum walk.', '—', '—', 'open'],
-                ['entanglement, Bell', 'Joins: connections between far points, as local as neighbours. Measured so far, they are a channel, not entanglement.', '—', '—', 'open'],
-                ['measurement, the Born rule', 'An outcome is a whole class of the rules\' states that end the same, as \'t Hooft has it. Probabilities are aggregates.', '—', '—', 'idea'],
-                ['hydrogen', '—', 'The cloud of signs round a nucleus that sends. Its shapes (whole l, 2l + 1 m\'s) come from the rules treating every way alike.', 'A nucleus of closed spaces. Handing rays back to it gives its electrons; on the two-phase tick only a tenth as many so far.', 'open'],
-                ['the elements', '—', '—', 'Nuclei of closed spaces, and how many electrons each keeps.', 'open'],
-                ['nuclear forces, the weak force', '—', '—', '—', 'idea'],
-                ['the arrow of time', 'Annihilation and creation can\'t be undone, and the vacuum settles from any start. Running back is replay from the start.', '—', '—', 'measured'],
-                ['heat, Brownian motion', 'A body knocked about by the vacuum, and the vacuum\'s fluctuations. Measured: equipartition; fluctuation-dissipation not yet tested.', '—', '—', 'measured, in part'],
-                ['Lorentz invariance', 'Only as an aggregate. The vacuum at rest is a frame of its own: a vacuum going one way keeps its heading.', '—', '—', 'open'],
-                ['the Casimir effect', 'Two sheets of bodies attract with a constant force from a gap of 5 on (Gauss), with a short-range part that alternates with the gap.', '—', '—', 'measured'],
-              ] as [string, string, string, string, string][]).map(([what, g, xor, xor2, status], i) => <tr key={i}>
-                <td style={{ fontFamily: JetBrainsMono.family, fontSize: '0.9em', whiteSpace: 'nowrap' }}>{what}</td>
-                <td>{g}</td><td>{xor}</td><td>{xor2}</td>
-                <td style={{ whiteSpace: 'nowrap', color: status === 'measured' ? '#c6c9d4' : status === 'open' ? '#e0a878' : status === 'idea' ? FAINT : '#7fb8d4' }}>{status}</td>
-              </tr>)}
+              {MATRIX.map((r, i) => <React.Fragment key={i}>
+                {(i === 0 || MATRIX[i - 1].area !== r.area) && <tr><td colSpan={5} style={{ paddingTop: '1em', fontWeight: 600, textTransform: 'capitalize' }}>{r.area}</td></tr>}
+                <tr>
+                  <td style={{ minWidth: '10em' }}>{r.name}{r.id && <div style={{ fontFamily: JetBrainsMono.family, fontSize: '0.85em', color: FAINT }}>{r.id}</div>}</td>
+                  <td style={{ color: FAINT, minWidth: '10em' }}>{r.world}</td>
+                  {r.cells.map((c, t) => <td key={t} style={{ minWidth: '12em' }}>
+                    {c === '' ? <span style={{ color: FAINT }}>as {t === 1 ? 'G' : <>G<Sup>XOR</Sup></>}</span> : c === '-' ? <span style={{ color: FAINT }}>—</span> : c}
+                    {c !== '-' && <div title={r.says[t] || undefined} style={{ fontSize: '0.85em', marginTop: '0.2em', color: MATRIX_STATE[r.state[t]] ?? FAINT }}>{r.state[t]}</div>}
+                  </td>)}
+                </tr>
+              </React.Fragment>)}
             </tbody>
           </table>
         </div>
