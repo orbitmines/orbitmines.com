@@ -179,15 +179,51 @@ const Physics = () => {
       <BR/>
       The model is essentially this idea taken to an extreme. But it is important to note that the theory for gravity is (mostly) independent on that for magnetism, but later in the magnetism section, they will be equivalenced by means of XOR.
       <BR/>
+
+      <Para>
+      The current thinking is that the ideas fall into three buckets. G (Gravity), G<Sup>XOR</Sup> (Gravity + Magnetism) and G<Sup>XOR<Sup>2</Sup></Sup> (Gravity + Electromagnetism). The idea is rather simple. If one had to propegates information in little discrete packets - travelling rays. What consequences can we extrapolate from that? Whether gravity, energy, or any other physics idea.
+      </Para>
+
+      <Row center="xs">
+        <Col xs={12}><WideFilm id="rule.movement"/></Col>
+      </Row>
+
+      The three buckets are quickly defined as follows (I'll expand on them in more detail later.):
+      <BR/>
+      <Para>
+        - G: Unpolarized rays annihilate (G/1) each other and are either created spontanously in empty space (G/2).
+
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.annihilation"/></Col>
+        </Row>
+
+        <BR/>
+        - G<Sup>XOR</Sup>: G, but rays are polarized. Opposites annihilate, sameness repells (XOR).
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.xor.opposite"/></Col>
+        </Row>
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.xor.alike"/></Col>
+        </Row>
+        <BR/>
+        - G<Sup>XOR<Sup>2</Sup></Sup>: G<Sup>XOR</Sup>, but every ray instead of a single polarity, a dual polarity which share an interaction: steering.
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.steering"/></Col>
+        </Row>
+      </Para>
+      
+      <BR/>
+
       I will later expand on those ideas to bring them to full fruition, but for now, let's get started with gravity.
 
       <BR/>
 
       <span className="bp5-text-muted" style={{width: '100%', textAlign: 'left'}}>
         Oh, and by the way, everything discussed here you can also find @ <Reference is="reference" simple inline index={referenceCounter()} reference={{organizations: [ORGANIZATIONS.orbitmines_research, ORGANIZATIONS.github], title: "github.com/orbitmines/physics", link: "https://github.com/orbitmines/physics"}}/>.
+        I am also working on an interactive website for working with the physics ideas in this repo. Progress is marked there until ready for release. 
       </span>
 
-      <Section head="Gravity">
+      <Section head="Introduction">
         Gravity in this model comes down to two essential rules:
         <BR/>
         (G/1) Annihilation: When two rays meet, they annihilate, leaving a single neutral spatial point behind.
@@ -317,19 +353,19 @@ const Physics = () => {
 
         <span style={{width: '100%', textAlign: 'left'}}>Though that's a useful quantity, that would be a quantity we couldn't compare to other masses which vary in <F>l.</F><K><Bar>DEG</Bar></K>. We could measure the number of rays sent out, but that wouldn't mean anything if we don't know the portion of space it occupies. So we need a measure of effective gravity, across a growing shell (a ball) around the local point the source is located at. Which would be something we could intuit as mass. The only problem with that quantity being, that it depends on spatial structure, which could be dynamic and/or non-trivial. Taking all that into account, we get an equation for mass, looking something like this:</span>
 
-        <Eq theory="G" theorem="gravity.mass"/>
+        <Eq>
+          <i><Bar>m</Bar></i>(<Bar>R</Bar>) = <span className="bp5-text-muted" style={{ padding: '0 .4em' }}>what of</span> <F>l.</F><K>choose</K>(<i><Bar>m</Bar></i><Sub>x·<F>l.</F><K><Bar>DEG</Bar></K>·√(1 − <V>β</V><Sup>2</Sup>)</Sub>) <span className="bp5-text-muted" style={{ padding: '0 .4em' }}>crosses</span> <F>l.</F><K>shell</K>(<Bar>R</Bar>)
+        </Eq>
 
-        Whenever there's a derived equation you can click on in to see how it's derived! Right now it includes some things I haven't yet explained, which we'll get to, but try it!
-
-        <BR/>
-
-        <span style={{width: '100%', textAlign: 'left'}}>The important pieces to understand being <F>l.</F><K>choose</K>(<i><Bar>m</Bar></i><Sub>x·<F>l.</F><K><Bar>DEG</Bar></K></Sub>): which is the free parameter we've given to the source which determines which connections (<F>l.</F><K><Bar>DEG</Bar></K>) and how often per connection (<i><Bar>m</Bar></i><Sub>x</Sub>) emission tends to happen. This would be a number between 0 and <F>l.</F><K><Bar>DEG</Bar></K>. And the bottom part <F>l.</F><K>shell</K>(<Bar>R</Bar>), being with respect to the growing shell I mentioned.</span>
+        <span style={{width: '100%', textAlign: 'left'}}>The important pieces to understand being <F>l.</F><K>choose</K>(<i><Bar>m</Bar></i><Sub>x·<F>l.</F><K><Bar>DEG</Bar></K>·√(1 − <V>β</V><Sup>2</Sup>)</Sub>): which is the free parameter we've given to the source which determines which connections (<F>l.</F><K><Bar>DEG</Bar></K>) and how often per connection (<i><Bar>m</Bar></i><Sub>x</Sub>) emission tends to happen. This would be a number between 0 and <F>l.</F><K><Bar>DEG</Bar></K>. And the bottom part <F>l.</F><K>shell</K>(<Bar>R</Bar>), being with respect to the growing shell I mentioned.</span>
 
         <BR/>
 
         <span style={{width: '100%', textAlign: 'left'}}>Though this would be a useful measure of mass, which necessarily depends on the surrounding space, it doesn't quite fit with intuition of what we assume mass to be. Which is why there's the following definition also, which we'll tend to use. By assuming that we have gravity at an instant at infinite range. <span className="bp5-text-muted">(Note that this measure of mass does come with the assumption that the spatial structure surrounding the mass is somewhat irrelevant)</span></span>
 
-        <Eq theory="G" theorem="gravity.saturation"/>
+        <Eq>
+          <i><Bar>m</Bar></i> = <F>lim</F><Sub><Bar>R</Bar> → ∞</Sub> <i><Bar>m</Bar></i>(<Bar>R</Bar>) <span className="bp5-text-muted" style={{ padding: '0 .4em' }}>what of it still crosses the shell, however far out</span>
+        </Eq>
 
         <Head>Mass/velocity tradeoff</Head>
 
@@ -342,14 +378,58 @@ const Physics = () => {
         <BR/>
 
         <span style={{width: '100%', textAlign: 'left'}}>Which means at the very least, there's a tradeoff between 'emitting mass' and velocity (at least in the direction of movement). For the full equation of what that tradeoff will look like, we'd need some notion of what 'not moving nor emitting mass' means - which is kind of an artifact of having the abstraction of sources in our model. For now though, I let the <F>l.</F><K>choose</K> term in the mass equation also signal a choice of multiplication with the current velocity, the (1 - <i>β</i>), so that we're aware of this tradeoff. Likely a complete model will make that term more expressive than just a dependency on velocity, so expect that parameter to become more complete at a later date.</span>
+      </Section>
 
-        For the purposes of this article we won't need this tradeoff, but it's good to be aware of it.
+      <Section head="What's next?">
+        There's a lot of ideas to unpack before we can use these ideas properly in physics. It will be that each component will be usefully used on its own. Notably the following - with some references to similar ideas:
 
-        <BR/>
+        <Head>Rays, the rules and the vacuum</Head>
+        <Para>- Everything is propagation: information moves in discrete packets, rays travelling at c, and everything else in physics is what follows from that. Three buckets: G (gravity), G^XOR (gravity + magnetism) and G^XOR² (gravity + electromagnetism). (As already the case, except where sources are concerned) Ideally we would have a theory without a source. Where the dynamics of the space define all scales. <Footnote of={"Fredkin, \"Digital mechanics\", Physica D 45:254"} year="1990" at="https://doi.org/10.1016/0167-2789(90)90186-S"/> <Footnote of={"'t Hooft, \"The Cellular Automaton Interpretation of Quantum Mechanics\", arXiv:1405.1548"} year="2014" at="https://arxiv.org/abs/1405.1548"/> <Footnote of={"Wolfram, \"A Class of Models with the Potential to Represent Fundamental Physics\", arXiv:2004.08210"} year="2020" at="https://arxiv.org/abs/2004.08210"/></Para>
+        <Para>- A ray refracts on a folded (annihilated) point, causing light to bend. (Do the rays which cause this folding similarly bend for gravity?) <Footnote of={"Dicke, \"Gravitation without a Principle of Equivalence\", Rev. Mod. Phys. 29:363"} year="1957" at="https://doi.org/10.1103/RevModPhys.29.363"/></Para>
+        <Para>- The vacuum has dynamics.</Para>
+        <Para>- The tick is order-free: no conflict, no priorities and no extra memory, each place changed from its own state. Irreversibility is fine; reversibility should only be bookkeeping. <Footnote of={"Margolus, \"Physics-like models of computation\", Physica D 10:81"} year="1984" at="https://doi.org/10.1016/0167-2789(84)90252-5"/> <Footnote of={"Frisch, Hasslacher, Pomeau, \"Lattice-gas automata for the Navier-Stokes equation\", Phys. Rev. Lett. 56:1505"} year="1986" at="https://doi.org/10.1103/PhysRevLett.56.1505"/> <Footnote of={"Fredkin, Toffoli, \"Conservative logic\", Int. J. Theor. Phys. 21:219"} year="1982" at="https://doi.org/10.1007/BF01857727"/></Para>
+        <Para>- Pair creation for signed fields: any signed field is created in opposite pairs, so creation stays neutral.</Para>
+        <Head>Mass</Head>
+        <Para>- Mass is emission: how often a source emits a ray, how often per tick. That a mass is a rate, of turning or of sending. <Footnote of={"Jacobson, Schulman, \"Quantum stochastics: the passage from a relativistic to a non-relativistic path integral\", J. Phys. A 17:375"} year="1984" at="https://doi.org/10.1088/0305-4470/17/2/023"/> <Footnote of={"Hestenes, \"The zitterbewegung interpretation of quantum mechanics\", Found. Phys. 20:1213"} year="1990" at="https://doi.org/10.1007/BF01889466"/> <Footnote of={"D'Ariano, Perinotti, \"Derivation of the Dirac equation from principles of information processing\", Phys. Rev. A 90:062106"} year="2014" at="https://arxiv.org/abs/1306.1934"/> <Footnote of={"Bialynicki-Birula, \"Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata\", Phys. Rev. D 49:6920"} year="1994" at="https://doi.org/10.1103/PhysRevD.49.6920"/> In a fully "Everything is propagation" theory, is emission the refracting or turning of a ray?</Para>
+        <Para>- Always aggregates: Ordinary bodies are dim: bright-body effects are black-hole predictions; only black holes or the like are perfect emitters.</Para>
+        <Para>- Perfect magnets (emitters of a specific polarity) are maximially resitant to creating additional gravitational effects.</Para>
+      
+        <Para>- GR from the move/emit tradeoff: a body can't emit in the direction it moves, so standing still on a tick lets it emit, and the tradeoff of moving against stopping might give GR.</Para>
+        <Para>- A clock is internal motion: there is one global tick; a body's clock is its own internal update rate, and redshift is the emitter's rate against the receiver's. It's an aggregate effect, like the mass/velocity tradeoff. <Footnote of={"Brown, \"Physical Relativity: Space-time structure from a dynamical perspective\", Oxford University Press"} year="2005" at="https://doi.org/10.1093/0199275831.001.0001"/></Para>
+       
+        <Para>- Rotation curves come from the rayless vacuum: the vacuum without rays on it expands into a body's boundary, and that gives the root. (The boundary expands where it can't: a body's boundary is where the vacuum would expand but doesn't, with the opposite effect, which compounds recursively and might give a recursive term in Newton) <Footnote of={"Rubin, Ford, \"Rotation of the Andromeda Nebula from a Spectroscopic Survey of Emission Regions\", ApJ 159:379"} year="1970" at="https://doi.org/10.1086/150317"/> <Footnote of={"Milgrom, \"A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis\", ApJ 270:365"} year="1983" at="https://doi.org/10.1086/161130"/> <Footnote of={"McGaugh, Lelli, Schombert, \"Radial Acceleration Relation in Rotationally Supported Galaxies\", Phys. Rev. Lett. 117:201101"} year="2016" at="https://arxiv.org/abs/1609.05917"/> <Footnote of={"Toomre, Toomre, \"Galactic Bridges and Tails\", ApJ 178:623"} year="1972" at="https://doi.org/10.1086/151823"/></Para>
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="galaxy.curves"/></Col>
+        </Row>
+        <Row center="xs">
+          <Col xs={12} md={6}><Film id="video.milkyway"/></Col>
+          <Col xs={12} md={6}><Film id="video.andromeda"/></Col>
+        </Row>
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="video.collision"/></Col>
+        </Row>
+     
+        <Para>- Charge is an aggregate imbalance: a charged region is a disproportionate region of one sign of charge.</Para>
+        <Para>- Everything is aggregate: the nucleus's total + is its charge, and it can still have − in it.</Para>
+        <Para>- Steering is a magnetic field acting on a charge: what an electron or a positron feels, opposite ways round, as a positron turned in the cloud chamber. A dense enough picture steers the way large scale does. <Footnote of={"Anderson, \"The Positive Electron\", Phys. Rev. 43:491"} year="1933" at="https://doi.org/10.1103/PhysRev.43.491"/></Para>
+        <Row center="xs">
+          <Col xs={12}><WideFilm id="rule.steering"/></Col>
+        </Row>
+        <Para>- The idea is that an eletroncloud is actually just a polarized region around the nucleus, caused by the nucleus' emission pattern. It is for instance possible to recover the same kinds of shapes for Hydrogen's cloud with a particular kind of emission pattern. <Footnote of={"Fock, \"Zur Theorie des Wasserstoffatoms\", Z. Phys. 98:145"} year="1935" at="https://doi.org/10.1007/BF01336904"/> <Footnote of={"Schrödinger, \"Quantisierung als Eigenwertproblem (Vierte Mitteilung)\", Ann. Phys. 386:109"} year="1926" at="https://doi.org/10.1002/andp.19263861802"/></Para>       
+        <Row center="xs">
+          <Col xs={12} md={4}><Film id="atom.cloud.210"/></Col>
+          <Col xs={12} md={4}><Film id="atom.cloud.321"/></Col>
+          <Col xs={12} md={4}><Film id="atom.cloud.310"/></Col>
+        </Row>
+        <Para>- The nucleus is a small region of non-trivial space: the same rules with no source rules, since there's no source any more. It's very positively charged yet stable - what dynamics yield that?</Para>
 
-        Alrighty, now we have all the building blocks to properly dive into the continuous setup.
-
-        <Section head="The Continuous Model">
+        <Para>- Bell and FTL: "mean non-local in a Euclidean sense". With arbitrary spatial connections, local means graph-local. <Footnote of={"Konopka, Markopoulou, Severini, \"Quantum graphity: a model of emergent locality\", Phys. Rev. D 77:104029"} year="2008" at="https://arxiv.org/abs/0801.0861"/> <Footnote of={"Maldacena, Susskind, \"Cool horizons for entangled black holes\", Fortsch. Phys. 61:781"} year="2013" at="https://arxiv.org/abs/1306.0533"/> <Footnote of={"Bombelli, Lee, Meyer, Sorkin, \"Space-time as a causal set\", Phys. Rev. Lett. 59:521"} year="1987" at="https://doi.org/10.1103/PhysRevLett.59.521"/></Para>
+        <Para>- Light is an aggregate: it isn't a perfect oscillation. This gives the idea that there's a maximum energy for light: perfect oscillation. And that energy is expressed in how frequent one applies pressure after one another - to penetrate an emission shield before being able to interact with it.</Para>
+      </Section>
+    </Arc>
+    <Arc head={<span className="bp5-text-disabled">202X-XX-XX. G</span>}>
+      <Section head={<span className="bp5-text-disabled">G: Gravity</span>}>
+              <Section head={<span className="bp5-text-disabled">The Continuous Model</span>}>
           This section will be dedicated to combining all the rules previously mentioned into a single equation, which will be the continuous model of those discrete rules; describing the dynamics of a system. This single equation will be the point from which we'll derive our gravitational laws later (and importantly how the model differs from them). Here it is:
 
           <Eq theory="G" theorem="vacuum.equation"/>
@@ -427,7 +507,7 @@ const Physics = () => {
 
           <Para>[TODO] <span className="bp5-text-muted">These films are not yet the current rules. gravity.rain, gravity.rest, gravity.pass, gravity.pull, gravity.shadow and solar.inner are the old setup's, kept as they were made on 12-23 (0326f378); run on the rules of 0e7395ee, the two bodies in gravity.pull moved with the open box's walls, not with each other, and Mercury in solar.inner went round nothing. No run of the current rules yet puts one body round another.</span></Para>
         </Section>
-        <Section head="General relativity">
+        <Section head={<span className="bp5-text-disabled">General relativity</span>}>
           <Para>[TODO] Then there's general relativity. It comes from the same place as the mass/velocity tradeoff: a source moves or it emits, every tick (G/S.1). And a body is rays turning, each one still going a step a tick. So whatever part of that step goes into moving somewhere isn't left for standing where it is, and only standing does it send. Its clock, how often it does anything at all, runs slow the faster it goes.</Para>
 
           <Eq theory="G" theorem="gravity.clock"/>
@@ -452,7 +532,7 @@ const Physics = () => {
 
           <Para>[TODO] <span className="bp5-text-muted">So the metric, the bending and the horizon are not standing: what the rules give now is a clock that slows with the pull, a ruler that shrinks with it instead of growing (γ = −1), and light turned slightly away. One fix tried was to read a clock not against the vacuum at rest but against the vacuum's own drift in towards a body, as in Gullstrand and Painlevé's river picture of Schwarzschild's metric; but the vacuum round a body drifts out, not in, so there's no river to read it against. Mercury's perihelion and the Shapiro delay would follow from a metric that stands; neither is run off the rules yet.</span></Para>
         </Section>
-        <Section head="Galaxy rotation curves">
+        <Section head={<span className="bp5-text-disabled">Galaxy rotation curves</span>}>
           <Para>[TODO] So far everything we've done gives us Newton. Something going round a body at a radius needs <V>v</V><Sup>2</Sup> = <V>R</V><V>g</V>, and with a pull falling as 1/<V>R</V><Sup>2</Sup> the speed falls as 1/√<V>R</V> the further out you go. That's what our solar system does. Galaxies don't: their stars keep going round at about the same speed however far out you look. That's the flat rotation curve, and it's usually where dark matter gets added. Let's see what the rules say instead.</Para>
 
           <Head>The boundary of a source</Head>
@@ -522,7 +602,7 @@ const Physics = () => {
 
           <Para>[TODO] <span className="bp5-text-muted">All of this runs on the continuous model of the rules. Whether a source holding what it meets falls out the same way on the discrete rays themselves, I'll explore in a later section.</span></Para>
         </Section>
-        <Section head="The dynamics, surveyed">
+        <Section head={<span className="bp5-text-disabled">Survey</span>}>
           <Para>[TODO] Everything above is a handful of settings: a body alone, two bodies, one moving. So let's run the rules in every setting we can think of: bodies of many points, a third body in the way, bodies sending on some ticks only, the vacuum knocked about, a nucleus made of a closed space. Each one goes on the field and, where it can be afforded, on the rays as well, and the rays are the rule: where the two disagree, it's the field that's wrong. Here is what came out. The ones marked proved are theorems, derived like the ones above. Measured ones are run, not derived. Open ones aren't settled. The ones marked fails are what the rules give, and nature doesn't. And the ones marked not useful are paths I tried that didn't lead anywhere, kept here so the score is honest, each with why.</Para>
 
           <div style={{ textAlign: 'left', width: '100%', fontSize: '0.92em', lineHeight: 1.55 }}>
@@ -799,57 +879,8 @@ const Physics = () => {
 
           <Para>[TODO] The list above keeps the paths that didn't lead anywhere, marked not useful, so the score is kept honestly. Most are for spin's 2 and for the elements' order: a space chosen per element (which counts anything, so it explains nothing), one 3-sphere, opposite points made one, weighted joins, two copies glued every way. And for the field: carrying a link's two ends together, which can't close since a link's next state comes from its neighbours two along. And for motion and the metric: keeping momentum exact when a body sends, which every way it was tried cancels the pull or turns it into a push, and the vacuum as a river flowing in (it flows out). That one says something plain: gravity, here, is exactly the momentum that isn't kept when a body's send is blocked by a ray already there. Each is kept with the reason it went nowhere, so nobody has to try it again. <span className="bp5-text-muted">(One earlier verdict is withdrawn rather than marked: that the rules can't pass Bell. That held only for a plain space.)</span></Para>
         </Section>
-      </Section>
 
-      <Section head="What's next? (magnetism)">
-        <Head>The rules, signed</Head>
-
-        <Para>[TODO] G<Sup>XOR</Sup> is G with every ray + or −, and its rules are G's, read with the signs. (G<Sup>XOR</Sup>/M.1): two opposite rays that meet do as G's do, both are gone and the two points fold into one.</Para>
-
-        <Row center="xs">
-          <Col xs={12}><WideFilm id="rule.xor.opposite"/></Col>
-        </Row>
-
-        <Para>[TODO] Two alike ones don't: they turn back the way they came.</Para>
-
-        <Row center="xs">
-          <Col xs={12}><WideFilm id="rule.xor.alike"/></Col>
-        </Row>
-
-        <Para>[TODO] (G<Sup>XOR</Sup>/M.2): a dark point lights the rays a step on, both ways, as G's does, but as an opposite pair, one + and one −. So what's made from nothing adds up to nothing.</Para>
-
-        <Row center="xs">
-          <Col xs={12}><WideFilm id="rule.xor.creation"/></Col>
-        </Row>
-
-        <Head>Hydrogen</Head>
-
-        <Para>[TODO] Let a nucleus send as it likes, which ways it lights and on which ticks of its period, and with which sign. That's the one thing put in, the way where a body starts is put in. Everything after it is the rules': how what it sends spreads, how the vacuum screens it, and where the signs end up. With the right sending, the vacuum round the nucleus takes every one of hydrogen's twelve lowest states: the s clouds and their shells, the p lobes, the d's four leaves and their cones, the f's eight.</Para>
-
-        <Row center="xs">
-          <Col xs={12} md={4}><Film id="atom.cloud.210"/></Col>
-          <Col xs={12} md={4}><Film id="atom.cloud.320"/></Col>
-          <Col xs={12} md={4}><Film id="atom.cloud.432"/></Col>
-        </Row>
-
-        <Para>[TODO] <span className="bp5-text-muted">Not every one is exact: 4s shows two of its three shells (the third would need a bigger box than fits on the card), and the outer shells of 4d and 4f turn once more than hydrogen's do.</span></Para>
-
-        <Para>[TODO] So the rules can hold a hydrogen atom. What they don't say yet is why it's those states. The sending that makes each one was found by asking for that state, so nothing yet says a nucleus sends like that, or that only these twelve hold: why the vacuum round a nucleus keeps a 2p and not anything in between, and what sets their sizes and energies. That's the question now. Why do those sendings, and only those, come out as hydrogen?</Para>
-
-        <Para>[TODO] Start with what the rules do to a sending. Have the nucleus send once and watch it spread. Each tone of its period goes out as one wave that dies as it goes. A slow tone gets further, and how far a tone gets goes as one over the square root of how fast it is. That is spreading, the way heat spreads, with a loss on top that the vacuum takes every tick (two alike rays landing on one way keep one, (G/c)). Written down, it's the same line as the one quantum mechanics uses for a free particle, run in time that only decays instead of turning. The rules give its spreading and its loss. They don't give anything that pulls the cloud in.</Para>
-
-        <Para>[TODO] That already explains the shapes round the nucleus. The rules treat every way alike, so whatever pattern of directions the nucleus sends in, the vacuum carries each Y_lm on as itself, only weaker. Every l keeps to its own, and every m of one l is carried alike. So l is a whole number, and there are 2l + 1 m's to it, from that alone. That part is derived, but it isn't hydrogen's: any rule that treats the ways alike would give it. <span className="bp5-text-muted">(On the 48 ways used here, the m's of one l are carried alike only to within 11–14%, since the ways aren't quite alike every way.)</span></Para>
-
-        <Para>[TODO] The shells are half derived. What the rules can do with a period's sending comes in a ladder: a cloud with no shell, one with one, two, three. Each step down the ladder comes out about three to four times fainter. So the number of shells is a whole number, and that is the rules'. But the shells on that ladder sit about a step apart, evenly. Hydrogen's spread out: 3s has its second node almost four times as far out as its first. That spreading is what a pull falling as 1/r does to a wave, and the vacuum here has no such pull. It's also why the outer shells fade. A wave that spreads like heat loses at least twenty times its size from one node to the next, whatever the nucleus sends.</Para>
-
-        <Para>[TODO] And the sizes and energies aren't derived at all. The size of each cloud was picked so it would fit inside the few steps the vacuum seemed to screen over (a reading since overturned), so 4f comes out about twice the size of 1s, where hydrogen's is sixteen times. The sendings found for each state show nothing of n or l either. They are mostly the period's slowest tone, turning sign two or four times a period. Let the nucleus send back what reaches it, and the sendings that keep themselves going are single tones in Y_lm's, of any period. The strongest is steady and alike every way: a cloud that falls off and turns sign nowhere, which looks like 1s, with a size set by the rules (about 3.4 steps). Nothing in that list stops at certain sizes, or gives two states one energy.</Para>
-
-        <Para>[TODO] So here is what's missing, as one term. Hydrogen is that same spreading line with one thing added: near the nucleus, the vacuum takes a little less each tick, less by 1/r. With that, any sending dies away into the same few shapes, and those are hydrogen's. Each decays more slowly than the vacuum around it, by 1/n². Their sizes grow as n², and their shells spread out as hydrogen's do. Then the timing really would be free, because whatever the nucleus sent, what lasts is hydrogen. But the rules, as they stand, give the opposite: a nucleus that takes rays in is a sink, not a well, and no reading of its sending found so far turns that around.</Para>
-
-        <Para>[TODO] <span className="bp5-text-muted">If that pull comes from the nucleus's own field, that field isn't screened after all: read as flux through whole shells, a sender's polarity falls as 1/<V>r</V> out to the box's edge. So a 1/<V>r</V> pull is there to be had; whether it binds a cloud, and at what size, is to be run again in a box big enough.</span></Para>
-      </Section>
-
-      <Section head="Physics, mapped onto the rules">
+      <Section head={<span className="bp5-text-disabled">Survey 2</span>}>
         <Para>[TODO] Here is all of physics we could list, set against what it probably is in the rules, for each of the three theories. G has rays of one kind. G<Sup>XOR</Sup> signs every ray + or −. G<Sup>XOR<Sup>2</Sup></Sup> gives it a charge as well. Each row says what the world shows, and for each theory what it would probably be in the dynamics, with that theory's last verdict under it. Where a row is one of the tests the editor runs, the verdict is that test's (hover it for what was found); the rest are ideas, guesses at where to look. "as G" means the theory adds nothing there; a dash means it has nothing to say.</Para>
 
         <div style={{ textAlign: 'left', width: '100%', overflowX: 'auto', fontSize: '0.8em', lineHeight: 1.4 }}>
@@ -876,13 +907,39 @@ const Physics = () => {
         <Para>[TODO] <span className="bp5-text-muted">That quantum mechanics could be how a deterministic automaton looks from inside is 't Hooft's <Ref of={"'t Hooft, \"The cellular automaton interpretation of quantum mechanics\", Springer"} year="2016" at="https://arxiv.org/abs/1405.1548" />. His later work splits an automaton's variables into fast ones, which sit in their ground state, the vacuum, and slow ones, which then obey quantum mechanics <Ref of={"'t Hooft, \"Fast vacuum fluctuations and the emergence of quantum mechanics\", Found. Phys. 51:63"} year="2021" at="https://arxiv.org/abs/2010.02019" /> <Ref of={"'t Hooft, \"Ontology in quantum mechanics\""} year="2021" at="https://arxiv.org/abs/2107.14191" />, close to the churning vacuum here. His step that updates the even sites, then the odd ones, each depending only on the other, is the same shape as the two-phase tick here. He gets no gravity out of an automaton, only black holes <Ref of={"'t Hooft, \"Black hole firewalls and quantum mechanics\""} year="2024" at="https://arxiv.org/abs/2401.16890" />.</span></Para>
       </Section>
 
-      {/*
-        * The old gravity sections ("Gravity OLD", the XOR/Layer 2/Electromagnetism/Magnetism/QM sections, the
-        * "AI Generated" block and its TODOs) are on the `physics-xor` branch, untouched.
-        */}
-    </Arc>
-    <Arc head={<span className="bp5-text-disabled">202X-XX-XX. G</span>}>
-      <Section head={<span className="bp5-text-disabled">G: Gravity</span>}></Section>
+
+
+      <Section head={<span className="bp5-text-disabled">What's next? (magnetism)</span>}>
+      
+
+        <Head>Hydrogen</Head>
+
+        <Para>[TODO] Let a nucleus send as it likes, which ways it lights and on which ticks of its period, and with which sign. That's the one thing put in, the way where a body starts is put in. Everything after it is the rules': how what it sends spreads, how the vacuum screens it, and where the signs end up. With the right sending, the vacuum round the nucleus takes every one of hydrogen's twelve lowest states: the s clouds and their shells, the p lobes, the d's four leaves and their cones, the f's eight.</Para>
+
+        <Row center="xs">
+          <Col xs={12} md={4}><Film id="atom.cloud.210"/></Col>
+          <Col xs={12} md={4}><Film id="atom.cloud.321"/></Col>
+          <Col xs={12} md={4}><Film id="atom.cloud.432"/></Col>
+        </Row>
+
+        <Para>[TODO] <span className="bp5-text-muted">Not every one is exact: 4s shows two of its three shells (the third would need a bigger box than fits on the card), and the outer shells of 4d and 4f turn once more than hydrogen's do.</span></Para>
+
+        <Para>[TODO] So the rules can hold a hydrogen atom. What they don't say yet is why it's those states. The sending that makes each one was found by asking for that state, so nothing yet says a nucleus sends like that, or that only these twelve hold: why the vacuum round a nucleus keeps a 2p and not anything in between, and what sets their sizes and energies. That's the question now. Why do those sendings, and only those, come out as hydrogen?</Para>
+
+        <Para>[TODO] Start with what the rules do to a sending. Have the nucleus send once and watch it spread. Each tone of its period goes out as one wave that dies as it goes. A slow tone gets further, and how far a tone gets goes as one over the square root of how fast it is. That is spreading, the way heat spreads, with a loss on top that the vacuum takes every tick (two alike rays landing on one way keep one, (G/c)). Written down, it's the same line as the one quantum mechanics uses for a free particle, run in time that only decays instead of turning. The rules give its spreading and its loss. They don't give anything that pulls the cloud in.</Para>
+
+        <Para>[TODO] That already explains the shapes round the nucleus. The rules treat every way alike, so whatever pattern of directions the nucleus sends in, the vacuum carries each Y_lm on as itself, only weaker. Every l keeps to its own, and every m of one l is carried alike. So l is a whole number, and there are 2l + 1 m's to it, from that alone. That part is derived, but it isn't hydrogen's: any rule that treats the ways alike would give it. <span className="bp5-text-muted">(On the 48 ways used here, the m's of one l are carried alike only to within 11–14%, since the ways aren't quite alike every way.)</span></Para>
+
+        <Para>[TODO] The shells are half derived. What the rules can do with a period's sending comes in a ladder: a cloud with no shell, one with one, two, three. Each step down the ladder comes out about three to four times fainter. So the number of shells is a whole number, and that is the rules'. But the shells on that ladder sit about a step apart, evenly. Hydrogen's spread out: 3s has its second node almost four times as far out as its first. That spreading is what a pull falling as 1/r does to a wave, and the vacuum here has no such pull. It's also why the outer shells fade. A wave that spreads like heat loses at least twenty times its size from one node to the next, whatever the nucleus sends.</Para>
+
+        <Para>[TODO] And the sizes and energies aren't derived at all. The size of each cloud was picked so it would fit inside the few steps the vacuum seemed to screen over (a reading since overturned), so 4f comes out about twice the size of 1s, where hydrogen's is sixteen times. The sendings found for each state show nothing of n or l either. They are mostly the period's slowest tone, turning sign two or four times a period. Let the nucleus send back what reaches it, and the sendings that keep themselves going are single tones in Y_lm's, of any period. The strongest is steady and alike every way: a cloud that falls off and turns sign nowhere, which looks like 1s, with a size set by the rules (about 3.4 steps). Nothing in that list stops at certain sizes, or gives two states one energy.</Para>
+
+        <Para>[TODO] So here is what's missing, as one term. Hydrogen is that same spreading line with one thing added: near the nucleus, the vacuum takes a little less each tick, less by 1/r. With that, any sending dies away into the same few shapes, and those are hydrogen's. Each decays more slowly than the vacuum around it, by 1/n². Their sizes grow as n², and their shells spread out as hydrogen's do. Then the timing really would be free, because whatever the nucleus sent, what lasts is hydrogen. But the rules, as they stand, give the opposite: a nucleus that takes rays in is a sink, not a well, and no reading of its sending found so far turns that around.</Para>
+
+        <Para>[TODO] <span className="bp5-text-muted">If that pull comes from the nucleus's own field, that field isn't screened after all: read as flux through whole shells, a sender's polarity falls as 1/<V>r</V> out to the box's edge. So a 1/<V>r</V> pull is there to be had; whether it binds a cloud, and at what size, is to be run again in a box big enough.</span></Para>
+      </Section>
+
+      </Section>
     </Arc>
     <Arc head={<span className="bp5-text-disabled">202X-XX-XX. G^XOR</span>}>
       <Section head={<span className="bp5-text-disabled">G^XOR: Gravity + Magnetism</span>}></Section>
