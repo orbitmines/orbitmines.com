@@ -188,7 +188,7 @@ export const ETHERS_ALMANAC: Content & { UPDATES: Content[] } = { reference: {
 
   UPDATES: [
     { reference: {
-      title: "2026 Ether's Almanac: The v0 specification runtime for the Ray programming language",
+      title: "2026 Ether's Almanac: Specification of the Ray programming language",
       subtitle: "The first release of the Ether's Almanac, containing instructions on how to get started with the Ray programming language.",
       draft: true,
       date: "2026-12-31",
