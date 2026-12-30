@@ -4,7 +4,7 @@ import ORGANIZATIONS, {PLATFORMS} from "../lib/organizations/ORGANIZATIONS";
 import {CanvasContainer} from "./archive/2023.OnOrbits";
 import {Author, Col, CustomIcon, Layer, pageStyles, Reference, Row} from "../lib/post/Post";
 import {PROFILES} from "./profiles/profiles";
-import {Button} from "@blueprintjs/core";
+import {Button, Intent, Tag} from "@blueprintjs/core";
 import {download, DownloadButton, LoginButton, os} from "../@orbitmines/ether/Ether";
 import {FEATURES} from "../lib/features";
 import {ON_INTELLIGIBILITY, ON_ORBITS, _2024_02_ORBITMINES_AS_A_GAME_PROJECT, TOWARDS_A_UNIVERSAL_LANGUAGE, ETHERS_ALMANAC, ORBITMINES_MINECRAFT_ARCHIVE, PHYSICS} from "./references";
@@ -19,7 +19,10 @@ const Booklet = ({image, alt, reference, disabled}: {image: string, alt: string,
     <Col xs={9}>
       <Reference
         index={0}
-        reference={reference}
+        reference={reference.draft ? {
+          ...reference,
+          title: <span>{reference.title} <Tag intent={Intent.DANGER} minimal>DRAFT</Tag></span>,
+        } : reference}
         start="xs"
         style={{fontSize: '0.8rem'}} target="_self"
       />
@@ -27,7 +30,7 @@ const Booklet = ({image, alt, reference, disabled}: {image: string, alt: string,
   </Row>;
 
 const Minimap = () => {
-  const papers = [...(FEATURES.ETHER ? [ETHERS_ALMANAC.UPDATES[0]] : []), ...(FEATURES.PHYSICS ? [PHYSICS.UPDATES[0]] : []), ORBITMINES_MINECRAFT_ARCHIVE, TOWARDS_A_UNIVERSAL_LANGUAGE, _2024_02_ORBITMINES_AS_A_GAME_PROJECT, ON_ORBITS, ON_INTELLIGIBILITY];
+  const papers = [...(FEATURES.ETHERS_ALMANAC ? [ETHERS_ALMANAC.UPDATES[0]] : []), ...(FEATURES.PHYSICS ? [PHYSICS.UPDATES[0]] : []), ORBITMINES_MINECRAFT_ARCHIVE, TOWARDS_A_UNIVERSAL_LANGUAGE, _2024_02_ORBITMINES_AS_A_GAME_PROJECT, ON_ORBITS, ON_INTELLIGIBILITY];
 
   const profile = ORGANIZATIONS.orbitmines_research.profile;
 
@@ -109,14 +112,14 @@ const Minimap = () => {
                     Booklets
                   </span></Row>
                   {/* The booklets stay listed while their feature is off, as a coming-soon;
-                      once FEATURES.ETHER / FEATURES.PHYSICS is on they link through. */}
+                      once FEATURES.ETHERS_ALMANAC / FEATURES.PHYSICS is on they link through. */}
                   <Booklet image="/almanac/almanac.png" alt="E"
-                           reference={FEATURES.ETHER ? ETHERS_ALMANAC.reference : {
+                           reference={FEATURES.ETHERS_ALMANAC ? ETHERS_ALMANAC.reference : {
                              ...ETHERS_ALMANAC.reference,
                              title: <span>{ETHERS_ALMANAC.reference.title as any} <span className="bp5-text-disabled">(coming soon)</span></span>,
                              link: undefined,
                            }}
-                           disabled={!FEATURES.ETHER} />
+                           disabled={!FEATURES.ETHERS_ALMANAC} />
                   <Booklet image="/2026-09-12_Sun.png" alt="Physics Project"
                            reference={FEATURES.PHYSICS ? PHYSICS.reference : {
                              ...PHYSICS.reference,

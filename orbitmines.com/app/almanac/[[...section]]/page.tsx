@@ -23,7 +23,11 @@ export function almanacSections(): {slug: string; head: string}[] {
     path.join(process.cwd(), 'src/routes/Almanac.tsx'),
     'utf8',
   );
-  const heads = [...src.matchAll(/<(?:Arc|Section)\s+head="([^"]+)"/g)].map((m) => m[1]);
+  // A section behind a toggle reads `head={FEATURES.X ? "..." : <muted/>}`, and
+  // is only a section while that toggle is on.
+  const heads = [...src.matchAll(/<(?:Arc|Section)\s+head=(?:"([^"]+)"|\{FEATURES\.(\w+) \? "([^"]+)")/g)]
+    .filter((m) => !m[2] || FEATURES[m[2] as keyof typeof FEATURES])
+    .map((m) => m[1] ?? m[3]);
   const bySlug = new Map<string, string>();
   for (const head of heads) {
     const slug = sectionSlug(head);
@@ -51,6 +55,6 @@ export async function generateMetadata(
 }
 
 export default function Page() {
-  if (!FEATURES.ETHER) notFound();
+  if (!FEATURES.ETHERS_ALMANAC) notFound();
   return <AlmanacClient />;
 }

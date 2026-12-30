@@ -65,4 +65,7 @@ export function useSectionPath(validSlugs: Set<string>): SectionPath {
 // provides it; inline "jump to §X" buttons consume it via useSectionNav().
 export type NavigateSection = SectionPath['navigateSection'];
 export const SectionNavContext = createContext<NavigateSection>(() => {});
+// The slugs that can be navigated to, so a button to a disabled section can be
+// disabled along with it. Null outside a book.
+export const SectionSlugsContext = createContext<Set<string> | null>(null);
 export const useSectionNav = (): NavigateSection => useContext(SectionNavContext);

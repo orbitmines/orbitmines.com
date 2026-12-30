@@ -237,10 +237,10 @@ export const PHYSICS: Content & { UPDATES: Content[] } = { reference: {
   link: "https://orbitmines.com/physics"
 }, status: Viewed.VIEWED, found_at: "2026", viewed_at: "December, 2026",
 
-  /** One per arc, named after it: the first is the "2026-12-31. G" arc. */
+  /** One per published arc, named after it: the first is the "2026-12-31. OrbitMines: Physics Project" arc. */
   UPDATES: [
     { reference: {
-      title: "G (OrbitMines: Physics Project)",
+      title: "OrbitMines: Physics Project",
       subtitle: "An initial look at a collection of my ideas on physics. By extrapolating from discrete rules, a continuous model, to recover theories of gravity and (electro)magnetism.",
       draft: true,
       date: "2026-12-31",
@@ -254,7 +254,7 @@ export const PHYSICS: Content & { UPDATES: Content[] } = { reference: {
         external: PROFILES.fadi_shawki.external?.filter((profile) => PLATFORMS.includes(profile.organization.key))
       }],
       published: [ORGANIZATIONS.orbitmines_research],
-      link: "https://orbitmines.com/physics"
+      link: "https://orbitmines.com/physics/2026-12-31-orbitmines-physics-project"
     }, status: Viewed.VIEWED, found_at: "2026", viewed_at: "October, 2026" }
   ]
 }

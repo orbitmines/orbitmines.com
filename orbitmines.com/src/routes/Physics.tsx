@@ -168,7 +168,7 @@ const Physics = () => {
 
   return <Post {...book}>
 
-    <Arc head="2026-12-31. G">
+    <Arc head="2026-12-31. OrbitMines: Physics Project">
       I should probably preface this by saying that I am not a physicist by training. So my writing will likely not inheret the same culture as you would see in say a typical physics paper. My hope is that these ideas are useful enough to forgive those transgressions.
       <BR/>
       So here goes.
@@ -880,6 +880,9 @@ const Physics = () => {
         * The old gravity sections ("Gravity OLD", the XOR/Layer 2/Electromagnetism/Magnetism/QM sections, the
         * "AI Generated" block and its TODOs) are on the `physics-xor` branch, untouched.
         */}
+    </Arc>
+    <Arc head={<span className="bp5-text-disabled">202X-XX-XX. G</span>}>
+      <Section head={<span className="bp5-text-disabled">G: Gravity</span>}></Section>
     </Arc>
     <Arc head={<span className="bp5-text-disabled">202X-XX-XX. G^XOR</span>}>
       <Section head={<span className="bp5-text-disabled">G^XOR: Gravity + Magnetism</span>}></Section>

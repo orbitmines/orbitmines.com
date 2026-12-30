@@ -27,8 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {url: SITE, lastModified: '2026-12-31', images: [`${SITE}/logo.png`]},
     {url: 'https://discord.orbitmines.com', lastModified: '2023-10-04'},
 
-    // The Almanac and every prerendered section (while the Ether is on).
-    ...(FEATURES.ETHER ? [
+    // The Almanac and every prerendered section (while its feature is on).
+    ...(FEATURES.ETHERS_ALMANAC ? [
       {url: `${SITE}/almanac`, lastModified: almanacLastmod, images: [`${SITE}/Ether.svg`]},
       ...almanacSections().map(({slug}) => ({
         url: `${SITE}/almanac/${slug}`,

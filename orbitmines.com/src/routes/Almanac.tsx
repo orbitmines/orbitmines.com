@@ -16,6 +16,7 @@ import {Button, H6, H4} from "@blueprintjs/core";
 import {Highlight, Prism as ReactPrism, themes} from "prism-react-renderer";
 import "../lib/prism/ray";
 import {DownloadButton} from "../@orbitmines/ether/Ether";
+import {FEATURES} from "../lib/features";
 
 import Prism from "prismjs";
 import "prismjs/components/prism-bash";
@@ -338,7 +339,7 @@ const Almanac = () => {
       <span style={{textAlign: 'left'}}>Its general nature makes it applicable in pretty much any area of programming. So whether you're interested in developing web applications, compilers<span className="bp5-text-muted">, (future) game programming</span> or formalizing mathematics. This should be for you!</span>
 
       <Section head="§0. For Beginners">
-        <span style={{textAlign: 'left'}}>If you're starting out learning a programming language for the first time, great! This section is for you. If not <SectionButton section="§1. How to Install" rightIcon="arrow-right" text="Skip ahead to §1" minimal outlined />.</span>
+        <span style={{textAlign: 'left'}}>If you're starting out learning a programming language for the first time, great! This section is for you. If not <SectionButton section={FEATURES.ETHER ? "§1. How to Install" : "§2. Programming Fundamentals"} rightIcon="arrow-right" text={FEATURES.ETHER ? "Skip ahead to §1" : "Skip ahead to §2"} minimal outlined />.</span>
 
         <BR/>
         Though there are probably better ways to starting out with a programming language for the first time, I did want to attempt at making something for complete beginners. There was this instance where I was explaining programming language concepts to someone, and it struck me how much knowledge I just assumed should be obvious about my writing. It's likely that if you continue to read the rest of this book on the Ray programming language, that you'll get stuck on terminology that I use.
@@ -585,7 +586,7 @@ const Almanac = () => {
           Ok if you were able to decipher all of that, let's get the language on your machine so you can play with it directly! After the installation setup I'll be throwing you into the deep end, but the idea is that you can very slowly introduce yourself to more concepts as you go.
         </Section>
       </Section>
-      <Section head="§1. How to Install">
+      <Section head={FEATURES.ETHER ? "§1. How to Install" : <span className="bp5-text-disabled">§1. How to Install</span>}>
         There are several ways of installing the Ray programming language:<BR/>
 
         - (1) You can download Ether, which includes the Ray programming language by following this link:
@@ -1358,7 +1359,7 @@ const Almanac = () => {
             x = 0 // ERROR
           </CodeBlock>
 
-          <Para>Then many additional functionalities are optionally available to the runtime (which wouldn't be in most programming languages). Like where in the program this function is possibly referenced. The function's context (whether currently executing or not - more on that in <SectionButton section="§4.9 Concurrency" rightIcon="arrow-right" text="§4.9 Concurrency" minimal outlined />).</Para>
+          <Para>Then many additional functionalities are optionally available to the runtime (which wouldn't be in most programming languages). Like where in the program this function is possibly referenced. The function's context (whether currently executing or not - more on that in <SectionButton section="§4.8 Concurrency" rightIcon="arrow-right" text="§4.8 Concurrency" minimal outlined />).</Para>
 
           <CodeBlock>
             var = A + 5<BR/>
@@ -1937,7 +1938,7 @@ const Almanac = () => {
             <></>  .second
           </CodeBlock>
         </Section>
-        <Section head="§4.2 Transactions & Reversibility">
+        <Section head={<span className="bp5-text-disabled">§4.2 Transactions & Reversibility</span>}>
           
         </Section>
         <Section head="§4.3 Undecidability & Assumptions">
@@ -1974,7 +1975,7 @@ const Almanac = () => {
           </CodeBlock>
           
         </Section>
-        <Section head="§4.5 Optimizations">
+        <Section head={<span className="bp5-text-disabled">§4.5 Optimizations</span>}>
        
         </Section>
         <Section head="§4.6 Probability">
@@ -2148,16 +2149,16 @@ const Almanac = () => {
           </CodeBlock>
 
         </Section>
-        <Section head="§5.2 Syntax Highlighting">
+        <Section head={<span className="bp5-text-disabled">§5.2 Syntax Highlighting</span>}>
           
         </Section>
-        <Section head="§5.3 Theorem Proving">
+        <Section head={<span className="bp5-text-disabled">§5.3 Theorem Proving</span>}>
           
         </Section>
-        <Section head="§5.4 Geometry">
+        <Section head={<span className="bp5-text-disabled">§5.4 Geometry</span>}>
 
         </Section>
-        <Section head="§5.5 UI">
+        <Section head={<span className="bp5-text-disabled">§5.5 UI</span>}>
          
         </Section>
       </Section>
@@ -2197,7 +2198,7 @@ const Almanac = () => {
             room |= Program(code: {'{'} while true {'{'} {'}'} {'}'}) // refused: it doesn't terminate
           </CodeBlock>
         </Section>
-        <Section head="§7.2 Hot-reloadable HTML website">
+        <Section head={<span className="bp5-text-disabled">§7.2 Hot-reloadable HTML website</span>}>
 
         </Section>
 
@@ -2210,7 +2211,7 @@ const Almanac = () => {
     </Arc>
     <Arc head={<span className="bp5-text-disabled">D. Physics & Game Engine (Planned for 2029)</span>}>
     </Arc>
-    <Arc head="Wrapping up">
+    <Arc head={<span className="bp5-text-disabled">Wrapping up</span>}>
     </Arc>
   </Post>
 }

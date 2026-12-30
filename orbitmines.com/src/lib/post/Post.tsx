@@ -1,6 +1,6 @@
-import React, {Fragment, ReactNode, useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import React, {Fragment, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {MemoryRouter, useLocation, useNavigate, useSearchParams} from "react-router-dom";
-import {useSectionPath, SectionNavContext, useSectionNav} from "./section";
+import {sectionSlug, useSectionPath, SectionNavContext, SectionSlugsContext, useSectionNav} from "./section";
 import ORGANIZATIONS, {
   Content,
   ExternalProfile,
@@ -1226,7 +1226,7 @@ export const PaperContent = (props: PaperProps) => {
   const notGenerate = generate !== 'button' && generate !== 'pdf';
   const showSidebar = book && navigation && !isMobile && notGenerate;
 
-  return <SectionNavContext.Provider value={navigateSection}>
+  return <SectionNavContext.Provider value={navigateSection}><SectionSlugsContext.Provider value={sectionSlugs}>
     {/* Book layout is capped at 1650px, so center it; non-book posts fill the
         page width and stay left-anchored. (Not 100vw: that includes the
         vertical scrollbar, so the page would scroll sideways on desktop.) */}
@@ -1263,14 +1263,15 @@ export const PaperContent = (props: PaperProps) => {
         </Grid>
       </Col>
     </Row>
-  </SectionNavContext.Provider>
+  </SectionSlugsContext.Provider></SectionNavContext.Provider>
 }
 
 // Inline "jump to §X" button for use *inside* paper content. Reads the
 // section navigator from context so it lives wherever the content renders.
 export const SectionButton = ({section, ...buttonProps}: {section: string} & React.ComponentProps<typeof Button>) => {
   const navigateSection = useSectionNav();
-  return <Button {...buttonProps} onClick={() => navigateSection(section)} />;
+  const slugs = useContext(SectionSlugsContext);
+  return <Button {...buttonProps} disabled={buttonProps.disabled || (!!slugs && !slugs.has(sectionSlug(section)))} onClick={() => navigateSection(section)} />;
 };
 
 export type SectionProps = {
