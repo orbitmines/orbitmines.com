@@ -33,7 +33,7 @@ const MATRIX_STATE: Record<string, string> = { holds: '#7fb8d4', partial: '#d8c8
  * is the same left-aligned span the sections above already write out by hand,
  * named once instead of repeated.
  */
-const Para = ({ children }: { children: React.ReactNode }) =>
+export const Para = ({ children }: { children: React.ReactNode }) =>
   <span style={{ textAlign: 'left', width: '100%' }}>{children}</span>;
 
 /**
